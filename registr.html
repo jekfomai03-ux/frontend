@@ -1,0 +1,1310 @@
+З<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="auth-manager.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero {
+            flex: 1;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: -80px;
+            right: -50px;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .benefits {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .benefits li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+        
+        .benefits i {
+            margin-right: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .registration {
+            flex: 1;
+            padding: 50px 40px;
+            background: white;
+        }
+        
+        .registration h2 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        
+        .input-container {
+            position: relative;
+        }
+        
+        .input-container i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #95a5a6;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            outline: none;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .password-container {
+            position: relative;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #95a5a6;
+        }
+        
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        .terms input {
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        .terms label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .terms a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, #3498db, #2c3e50);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.6);
+        }
+        
+        .social-login {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .social-text {
+            position: relative;
+            margin-bottom: 20px;
+            color: #7f8c8d;
+        }
+        
+        .social-text::before,
+        .social-text::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background: #e0e0e0;
+        }
+        
+        .social-text::before {
+            left: 0;
+        }
+        
+        .social-text::after {
+            right: 0;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .fb {
+            background: #3b5998;
+        }
+
+        .google {
+            background: #dd4b39;
+        }
+        
+        .twitter {
+            background: #1da1f2;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #7f8c8d;
+            font-size: 0.95rem;
+        }
+        
+        .login-link a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Анимации и состояния */
+        .form-control.error {
+            border-color: #e74c3c;
+        }
+        
+        .form-control.success {
+            border-color: #2ecc71;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .hero {
+                padding: 30px 20px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .registration {
+                padding: 30px 20px;
+            }
+            
+            .social-text::before,
+            .social-text::after {
+                width: 25%;
+            }
+        }
+
+
+
+
+
+
+        /* Стили для выбора роли */
+        .role-select {
+            position: relative;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .selected-role {
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            min-height: 52px;
+        }
+
+        .role-select.active .selected-role {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .role-text {
+            color: #7f8c8d;
+        }
+
+        .role-select.active .selected-role i {
+            transform: rotate(180deg);
+            transition: transform 0.3s ease;
+        }
+
+        .role-options {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+            z-index: 1000;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .role-select.active .role-options {
+            display: block;
+        }
+
+        .role-option {
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+            color: #333;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .role-option:hover {
+            background: #f8f9fa;
+            color: #3498db;
+            padding-left: 20px;
+        }
+
+        .role-option:last-child {
+            border-bottom: none;
+        }
+
+        .role-select.error .selected-role {
+            border-color: #e74c3c;
+        }
+
+        .role-select.success .selected-role {
+            border-color: #2ecc71;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="hero-content">
+                <h2>Присоединяйтесь к нам</h2>
+                <p>Зарегистрируйтесь сейчас и получите доступ к эксклюзивным функциям и преимуществам нашей платформы.</p>
+                <ul class="benefits">
+                    <li><i class="fas fa-check"></i> Доступ к эксклюзивному контенту</li>
+                    <li><i class="fas fa-check"></i> Персонализированные рекомендации</li>
+                    <li><i class="fas fa-check"></i> Сохранение истории действий</li>
+                    <li><i class="fas fa-check"></i> Приоритетная поддержка</li>
+                    <li><i class="fas fa-check"></i> Специальные предложения</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="registration">
+            <h2>Зарегистрируйтесь сейчас</h2>
+            <p class="subtitle">Создайте аккаунт, чтобы получить доступ ко всем функциям</p>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="name">Полное имя</label>
+                    <div class="input-container">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="name" class="form-control" placeholder="Введите ваше ФИО" autocomplete="name">
+                    </div>
+                    <div class="error-message" id="nameError">Пожалуйста, введите ваше имя</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <div class="input-container">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" class="form-control" placeholder="Введите ваш email" autocomplete="email">
+                    </div>
+                    <div class="error-message" id="emailError">Пожалуйста, введите корректный email</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Номер телефона</label>
+                    <div class="input-container">
+                        <i class="fas fa-phone"></i>
+                        <input type="text" id="phone" class="form-control" placeholder="Введите ваш номер" autocomplete="tel">
+                    </div>
+                    <div class="error-message" id="phoneError">Пожалуйста, введите корректный номер (11 цифр)</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <div class="input-container password-container">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" class="form-control" placeholder="Создайте пароль" autocomplete="new-password">
+                        <span class="toggle-password" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                    <div class="error-message" id="passwordError">Пароль должен содержать минимум 8 символов</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Ваша роль</label>
+                    <div class="input-container">
+                        <i class="fas fa-user-tag"></i>
+                        <div class="role-select" id="roleSelect">
+                            <div class="selected-role">
+                                <span class="role-text">Выберите роль</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="role-options">
+                                <div class="role-option" data-value="teacher">Преподаватель</div>
+                                <div class="role-option" data-value="student">Ученик</div>
+                                <div class="role-option" data-value="moderator">Модератор</div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="role" name="role">
+                    </div>
+                    <div class="error-message" id="roleError">Пожалуйста, выберите вашу роль</div>
+                </div>
+                
+                <div class="terms">
+                    <input type="checkbox" id="terms">
+                    <label for="terms">Я согласен с <a href="#">Условиями использования</a> и <a href="#">Политикой конфиденциальности</a></label>
+                </div>
+                
+                <button type="submit" class="btn">Создать аккаунт</button>
+            </form>
+            
+            <!-- <div class="social-login">
+                <div class="social-text">Или войдите через</div>
+                <div class="social-icons">
+                    <div class="social-btn fb">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <div class="social-btn google">
+                        <i class="fab fa-google"></i>
+                    </div>
+                    <div class="social-btn twitter">
+                        <i class="fab fa-twitter"></i>
+                    </div>
+                </div>
+            </div> -->
+
+            <div class="login-link">
+                Уже есть аккаунт? <a href="etrance.html">Войти</a>
+            </div>
+        </div>
+    </div>
+</body>
+ <script>
+        document.addEventListener('DOMContentLoaded', function() 
+        {
+            const form = document.getElementById('registrationForm');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const phoneInput = document.getElementById('phone');
+            const passwordInput = document.getElementById('password');
+            const togglePassword = document.getElementById('togglePassword');
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const phoneError = document.getElementById('phoneError');
+            const passwordError = document.getElementById('passwordError');
+            // Функциональность выбора роли
+            const roleSelect = document.getElementById('roleSelect');
+            const selectedRoleText = roleSelect.querySelector('.role-text');
+            const roleOptions = roleSelect.querySelectorAll('.role-option');
+            const roleInput = document.getElementById('role');
+            const roleError = document.getElementById('roleError');
+
+            // Открытие/закрытие выпадающего списка
+            roleSelect.addEventListener('click', function(e) {
+                e.stopPropagation();
+                this.classList.toggle('active');
+            });
+        // Выбор опции
+            roleOptions.forEach(option => 
+            {
+                option.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    
+                    const value = this.getAttribute('data-value');
+                    const text = this.textContent;
+                    
+                // Обновляем отображаемый текст
+                    selectedRoleText.textContent = text;
+                    selectedRoleText.style.color = '#333';
+                    
+                // Устанавливаем значение скрытого input
+                    roleInput.value = value;
+                console.log('Выбрана роль:', value); // Для отладки
+
+                // Добавляем стиль успеха
+                roleSelect.classList.add('success');
+                roleSelect.classList.remove('error');
+                roleError.classList.remove('show');
+
+                // Закрываем выпадающий список
+                roleSelect.classList.remove('active');
+            });
+            });
+        // Закрытие выпадающего списка при клике вне его
+            document.addEventListener('click', function() 
+            {
+                roleSelect.classList.remove('active');
+            });
+            const API_BASE_URL = (() => {
+                try {
+                    const stored = localStorage.getItem('apiBaseUrl');
+                    if (stored && /^https?:\/\//i.test(stored)) return stored;
+                } catch(_) {}
+                const locProto = (window.location && window.location.protocol) ? window.location.protocol.replace(':','') : 'http';
+                const proto = (locProto === 'http' || locProto === 'https') ? (window.location.protocol) : 'http:';
+                const host = (window.location && window.location.hostname) ? window.location.hostname : 'localhost';
+                const port = '8000';
+                return `${proto}//${host}:${port}`;
+            })();
+            
+            // Переключение видимости пароля
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.querySelector('i').classList.toggle('fa-eye');
+                this.querySelector('i').classList.toggle('fa-eye-slash');
+            });
+            
+            // Валидация формы
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                let isValid = true;
+
+                // Валидация имени
+                if (nameInput.value.trim() === '') {
+                    showError(nameInput, nameError, 'Пожалуйста, введите ваше имя');
+                    isValid = false;
+                } else {
+                    showSuccess(nameInput);
+                }
+
+                // Валидация email
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (emailInput.value.trim() === '') {
+                    showError(emailInput, emailError, 'Пожалуйста, введите ваш email');
+                    isValid = false;
+                } else if (!emailRegex.test(emailInput.value)) {
+                    showError(emailInput, emailError, 'Пожалуйста, введите корректный email');
+                    isValid = false;
+                } else {
+                    showSuccess(emailInput);
+                }
+
+            // Валидация телефона (11 цифр)
+                const digitsOnly = phoneInput.value.replace(/\D/g, '');
+                if (digitsOnly.length !== 11) {
+                    showError(phoneInput, phoneError, 'Номер должен содержать ровно 11 цифр');
+                    isValid = false;
+                } else {
+                    showSuccess(phoneInput);
+                }
+
+                // Валидация пароля
+                if (passwordInput.value.length < 8) {
+                    showError(passwordInput, passwordError, 'Пароль должен содержать минимум 8 символов');
+                    isValid = false;
+                } else {
+                    showSuccess(passwordInput);
+                }
+
+            // Валидация роли
+                if (!roleInput.value) {
+                    roleSelect.classList.add('error');
+                    roleSelect.classList.remove('success');
+                    roleError.classList.add('show');
+                    isValid = false;
+                } else {
+                    roleSelect.classList.remove('error');
+                    roleSelect.classList.add('success');
+                    roleError.classList.remove('show');
+                }
+
+                // Проверка согласия с условиями
+                const termsCheckbox = document.getElementById('terms');
+                if (!termsCheckbox.checked) {
+                    alert('Пожалуйста, примите условия использования');
+                    isValid = false;
+                }
+
+                // Если форма валидна, отправляем данные
+                if (isValid) {
+                    console.log('Отправляемые данные:', {
+                        username: nameInput.value.trim(),
+                        email: emailInput.value.trim(),
+                        phone: digitsOnly,
+                        password: passwordInput.value,
+                role: roleInput.value // Добавляем роль
+            });
+
+                    (async () => {
+                        const payload = {
+                            username: nameInput.value.trim(),
+                            email: emailInput.value.trim(),
+                            phone: digitsOnly,
+                            password: passwordInput.value,
+            role: roleInput.value // Убедитесь, что роль добавляется здесь
+        };
+
+        try {
+            const res = await fetch(`${API_BASE_URL}/auth/register/`, 
+            {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!res.ok) {
+                const contentType = res.headers.get('content-type');
+                if (contentType && contentType.includes('application/json')) {
+                    const errorData = await res.json();
+                    console.error('Registration error data:', errorData);
+                    
+                    // Обработка ошибок валидации полей
+                    let errorMessage = 'Ошибка регистрации:\n';
+                    
+                    for (const [field, errors] of Object.entries(errorData)) {
+                        if (Array.isArray(errors)) {
+                            errorMessage += `${field}: ${errors.join(', ')}\n`;
+                        } else {
+                            errorMessage += `${field}: ${errors}\n`;
+                        }
+                    }
+                    
+                    throw new Error(errorMessage);
+                } else {
+                    const text = await res.text();
+                    throw new Error(text || 'Ошибка регистрации');
+                }
+            }
+
+            alert('Регистрация прошла успешно! Теперь войдите.');
+            window.location.href = 'etrance.html';
+        } catch (err) {
+            console.error('Ошибка регистрации:', err);
+            
+            // Показываем ошибку в более удобном формате
+            const errorMessage = err.message || 'Проверьте введённые данные';
+            
+            // Создаем красивое уведомление об ошибке
+            showRegistrationError(errorMessage);
+                }
+            })();
+        }
+        });
+
+                    // Функции для отображения ошибок/успеха
+        function showRegistrationError(message) {
+            // Создаем элемент уведомления
+            const notification = document.createElement('div');
+            notification.className = 'registration-notification error';
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div class="notification-text">
+                        <h4>Ошибка регистрации</h4>
+                        <p>${message}</p>
+                    </div>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            // Добавляем стили если их нет
+            if (!document.getElementById('notification-styles')) {
+                const styles = document.createElement('style');
+                styles.id = 'notification-styles';
+                styles.textContent = `
+                    .registration-notification {
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        z-index: 10000;
+                        max-width: 400px;
+                        padding: 0;
+                        border-radius: 8px;
+                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                        animation: slideIn 0.3s ease-out;
+                    }
+
+                    .registration-notification.error {
+                        background: #fee;
+                        border: 1px solid #fcc;
+                        color: #c33;
+                    }
+
+                    .notification-content {
+                        display: flex;
+                        align-items: flex-start;
+                        padding: 16px;
+                        gap: 12px;
+                    }
+
+                    .notification-content i {
+                        font-size: 20px;
+                        margin-top: 2px;
+                    }
+
+                    .notification-text h4 {
+                        margin: 0 0 4px 0;
+                        font-size: 16px;
+                        font-weight: 600;
+                    }
+
+                    .notification-text p {
+                        margin: 0;
+                        font-size: 14px;
+                        line-height: 1.4;
+                        white-space: pre-line;
+                    }
+
+                    .notification-close {
+                        background: none;
+                        border: none;
+                        font-size: 18px;
+                        cursor: pointer;
+                        color: inherit;
+                        padding: 0;
+                        margin-left: auto;
+                    }
+
+                    @keyframes slideIn {
+                        from {
+                            transform: translateX(100%);
+                            opacity: 0;
+                        }
+                        to {
+                            transform: translateX(0);
+                            opacity: 1;
+                        }
+                    }
+                `;
+                document.head.appendChild(styles);
+            }
+            
+            // Добавляем уведомление на страницу
+            document.body.appendChild(notification);
+            
+            // Автоматически удаляем через 10 секунд
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 10000);
+        }
+
+        function showError(input, errorElement, message) 
+        {
+            input.classList.add('error');
+            input.classList.remove('success');
+            errorElement.textContent = message;
+            errorElement.classList.add('show');
+        }
+
+        function showSuccess(input) 
+        {
+            input.classList.remove('error');
+            input.classList.add('success');
+            const errorElement = input.parentElement.parentElement.querySelector('.error-message');
+            errorElement.classList.remove('show');
+        }
+
+                    // Реальное время валидации
+        nameInput.addEventListener('input', function() 
+        {
+            if (this.value.trim() !== '') 
+            {
+                showSuccess(this);
+            }
+        });
+
+        emailInput.addEventListener('input', function() 
+        {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (this.value.trim() !== '' && emailRegex.test(this.value)) 
+            {
+                showSuccess(this);
+            }
+        });
+
+        phoneInput.addEventListener('input', function() 
+        {
+            const digitsOnly = this.value.replace(/\D/g, '');
+            if (digitsOnly.length === 11) 
+            {
+                showSuccess(this);
+            }
+        });
+
+        passwordInput.addEventListener('input', function() 
+        {
+            if (this.value.length >= 8) 
+            {
+                showSuccess(this);
+            }
+        });
+        });
+</script>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero {
+            flex: 1;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: -80px;
+            right: -50px;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .benefits {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .benefits li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+        
+        .benefits i {
+            margin-right: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .registration {
+            flex: 1;
+            padding: 50px 40px;
+            background: white;
+        }
+        
+        .registration h2 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        
+        .input-container {
+            position: relative;
+        }
+        
+        .input-container i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #95a5a6;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            outline: none;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .password-container {
+            position: relative;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #95a5a6;
+        }
+        
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        .terms input {
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        .terms label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .terms a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, #3498db, #2c3e50);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.6);
+        }
+        
+        .social-login {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .social-text {
+            position: relative;
+            margin-bottom: 20px;
+            color: #7f8c8d;
+        }
+        
+        .social-text::before,
+        .social-text::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background: #e0e0e0;
+        }
+        
+        .social-text::before {
+            left: 0;
+        }
+        
+        .social-text::after {
+            right: 0;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .fb {
+            background: #3b5998;
+        }
+
+        .google {
+            background: #dd4b39;
+        }
+        
+        .twitter {
+            background: #1da1f2;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #7f8c8d;
+            font-size: 0.95rem;
+        }
+        
+        .login-link a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Анимации и состояния */
+        .form-control.error {
+            border-color: #e74c3c;
+        }
+        
+        .form-control.success {
+            border-color: #2ecc71;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .hero {
+                padding: 30px 20px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .registration {
+                padding: 30px 20px;
+            }
+            
+            .social-text::before,
+            .social-text::after {
+                width: 25%;
+            }
+        }
+
+
+
+
+
+
+        /* Стили для выбора роли */
+        .role-select {
+            position: relative;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .selected-role {
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            min-height: 52px;
+        }
+
+        .role-select.active .selected-role {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .role-text {
+            color: #7f8c8d;
+        }
+
+        .role-select.active .selected-role i {
+            transform: rotate(180deg);
+            transition: transform 0.3s ease;
+        }
+
+        .role-options {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+            z-index: 1000;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .role-select.active .role-options {
+            display: block;
+        }
+
+        .role-option {
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+            color: #333;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .role-option:hover {
+            background: #f8f9fa;
+            color: #3498db;
+            padding-left: 20px;
+        }
+
+        .role-option:last-child {
+            border-bottom: none;
+        }
+
+        .role-select.error .selected-role {
+            border-color: #e74c3c;
+        }
+
+        .role-select.success .selected-role {
+            border-color: #2ecc71;
+        }
+</style>
+</html>

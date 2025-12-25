@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вакансии - ЦОПП</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="auth-manager.js"></script>
+    <style>
+        :root {
+            --primary: #0D47A1;
+            --primary-dark: #08306B;
+            --accent: #FF6F00;
+            --accent-light: #FF8F00;
+            --light: #f5f9ff;
+            --dark: #212121;
+            --gray: #757575;
+            --light-gray: #e0e0e0;
+            --success: #43A047;
+            --warning: #FFA000;
+            --danger: #E53935;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Шапка сайта */
+        header {
+            background: #ffffff;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1.5rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo-text span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 6rem;
+        }
+        
+        nav a {
+            color: #003366;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-login:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        /* Стили для кнопки профиля */
+        .user-menu {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .btn-profile {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+        }
+        
+        .btn-profile:hover {
+            background: linear-gradient(135deg, #218838 0%, #1ea085 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .btn-profile i {
+            font-size: 16px;
+        }
+        
+        .btn-profile span {
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            min-width: 180px;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .user-menu:hover .user-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .user-dropdown .dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            color: #333;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .user-dropdown .dropdown-item:last-child {
+            border-bottom: none;
+        }
+        
+        .user-dropdown .dropdown-item:hover {
+            background-color: #f8f9fa;
+            color: #007bff;
+        }
+        
+        .user-dropdown .dropdown-item i {
+            margin-right: 8px;
+            width: 16px;
+            text-align: center;
+        }
+        
+        .logout-link:hover {
+            color: #dc3545 !important;
+        }
+        .btn-login {
+            display: flex;
+            align-items: center;
+            background: #ff6b00;
+            color: white;
+            border: none;
+            padding: 9px 25px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .user-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-2px);
+        }
+        
+        /* Основной контент */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .page-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .page-subtitle {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .search-section {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr 200px 150px;
+            gap: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+        }
+        
+        .form-control {
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(13, 71, 161, 0.2);
+        }
+        
+        .btn-search {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            align-self: flex-end;
+        }
+        
+        .btn-search:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Фильтры */
+        .filters-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 2rem;
+        }
+        
+        .filter-tag {
+            background-color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .filter-tag:hover {
+            background-color: var(--light);
+        }
+        
+        .filter-tag.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .filter-tag .close {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+        
+        /* Список вакансий */
+        .vacancies-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .vacancy-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .vacancy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            padding: 1.5rem;
+            background-color: var(--light);
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .card-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+        
+        .badge-new {
+            background-color: rgba(67, 160, 71, 0.15);
+            color: var(--success);
+        }
+        
+        .badge-urgent {
+            background-color: rgba(229, 57, 53, 0.15);
+            color: var(--danger);
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-subtitle {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        .card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .card-description {
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .card-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .salary {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+        
+        .btn-apply {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-apply:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Пагинация */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 3rem;
+            gap: 0.5rem;
+        }
+        
+        .pagination-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background-color: white;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+        }
+        
+        .pagination-item:hover, .pagination-item.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* Подвал */
+        footer {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        /* Мобильная адаптация */
+        @media (max-width: 900px) {
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .vacancies-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 0.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .vacancies-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="header-container">
+            <a href="index.html">
+                <img src="images/copp.png">
+            </a>   
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="courses.html">Обучение</a></li>
+                    <li><a href="#">Новости</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Кнопка входа для неавторизованных пользователей -->
+            <a href="etrance.html" class="btn-login" id="loginButton">
+                <i class="fas fa-user"></i>
+                <span>Войти</span>
+            </a>
+            
+            <!-- Кнопка профиля для авторизованных пользователей -->
+            <div class="user-menu" id="userMenu" style="display: none;">
+                <a href="profill.html" class="btn-profile" id="profileButton">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userName">Пользователь</span>
+                </a>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="profill.html" class="dropdown-item">
+                        <i class="fas fa-user-circle"></i>
+                        Мой профиль
+                    </a>
+                    <a href="#" class="dropdown-item logout-link">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Выйти
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Основной контент -->
+    <main class="container">
+        <section class="page-header">
+            <h1 class="page-title">Найдите свою идеальную работу</h1>
+            <p class="page-subtitle">Центр опережающей профессиональной подготовки предлагает лучшие вакансии от партнеров и работодателей региона</p>
+        </section>
+        
+        <section class="search-section">
+            <form class="search-form">
+                <div class="form-group">
+                    <label for="search">Поиск вакансий</label>
+                    <input type="text" id="search" class="form-control" placeholder="Должность, ключевые слова">
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Сфера деятельности</label>
+                    <select id="category" class="form-control">
+                        <option value="">Все сферы</option>
+                        <option value="it">IT и технологии</option>
+                        <option value="education">Образование</option>
+                        <option value="industry">Промышленность</option>
+                        <option value="service">Сфера услуг</option>
+                        <option value="medicine">Медицина</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="experience">Опыт работы</label>
+                    <select id="experience" class="form-control">
+                        <option value="">Любой опыт</option>
+                        <option value="no">Без опыта</option>
+                        <option value="1-3">1-3 года</option>
+                        <option value="3-5">3-5 лет</option>
+                        <option value="5+">Более 5 лет</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-search">
+                    <i class="fas fa-search"></i> Найти
+                </button>
+            </form>
+        </section>
+        
+        <section class="filters-section">
+            <div class="filter-tag active">
+                IT и технологии <span class="close">×</span>
+            </div>
+            <div class="filter-tag">
+                Образование
+            </div>
+            <div class="filter-tag">
+                Без опыта
+            </div>
+            <div class="filter-tag">
+                Полная занятость
+            </div>
+        </section>
+        
+        <section class="vacancies-container">
+            <!-- Вакансия 1 -->
+            <article class="vacancy-card">
+                <div class="card-header">
+                    <span class="card-badge badge-new">Новая</span>
+                    <h2 class="card-title">название вакансии</h2>
+                    <p class="card-subtitle">название организации</p>
+                </div>
+                
+                <div class="card-body">
+                    <div class="card-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-map-marker-alt"></i> адрес
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-briefcase"></i> тип занятости 
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i> Опыт работы
+                        </div>
+                    </div>
+                    
+                    <p class="card-description">
+                       описание 
+                    </p>
+                </div>
+                
+                <div class="card-footer">
+                    <div class="salary">зп</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+            </article>
+            
+            <!-- Вакансия 2 -->
+            <!-- <article class="vacancy-card">
+                <div class="card-header">
+                    <span class="card-badge badge-urgent">Срочно</span>
+                    <h2 class="card-title">Преподаватель программирования</h2>
+                    <p class="card-subtitle">ЦОПП15</p>
+                </div>
+                
+                <div class="card-body">
+                    <div class="card-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-map-marker-alt"></i> Казань
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-briefcase"></i> Частичная занятость
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i> Опыт от 3 лет
+                        </div>
+                    </div>
+                    
+                    <p class="card-description">
+                        Приглашаем опытного преподавателя для ведения курсов по программированию (Python, JavaScript). Обучение взрослых и студентов. Гибкий график.
+                    </p>
+                </div>
+                
+                <div class="card-footer">
+                    <div class="salary">от 90 000 ₽</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+            </article> -->
+            
+            <!-- Вакансия 3 -->
+            <!-- <article class="vacancy-card">
+                <div class="card-header">
+                    <h2 class="card-title">Инженер-робототехник</h2>
+                    <p class="card-subtitle">Завод "Прогресс"</p>
+                </div>
+                
+                <div class="card-body">
+                    <div class="card-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-map-marker-alt"></i> Нижний Новгород
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-briefcase"></i> Полная занятость
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i> Без опыта
+                        </div>
+                    </div>
+                    
+                    <p class="card-description">
+                        Для выпускников технических вузов предлагаем позицию инженера-робототехника. Полное обучение, карьерный рост. Знание основ автоматизации.
+                    </p>
+                </div>
+                
+                <div class="card-footer">
+                    <div class="salary">от 70 000 ₽</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+            </article> -->
+            
+            <!-- Вакансия 4 -->
+            <!-- <article class="vacancy-card">
+                <div class="card-header">
+                    <h2 class="card-title">Аналитик данных</h2>
+                    <p class="card-subtitle">Банк "Финансовые решения"</p>
+                </div>
+                
+                <div class="card-body">
+                    <div class="card-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-map-marker-alt"></i> Санкт-Петербург
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-briefcase"></i> Полная занятость
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i> Опыт от 2 лет
+                        </div>
+                    </div>
+                    
+                    <p class="card-description">
+                        Требуется аналитик данных для работы с большими массивами финансовой информации. Знание SQL, Python, BI-инструментов обязательно.
+                    </p>
+                </div>
+                
+                <div class="card-footer">
+                    <div class="salary">от 150 000 ₽</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+            </article> -->
+            
+            <!-- Вакансия 5 -->
+            <!-- <article class="vacancy-card">
+                <div class="card-header">
+                    <span class="card-badge badge-new">Новая</span>
+                    <h2 class="card-title">Специалист по кибербезопасности</h2>
+                    <p class="card-subtitle">ГК "Информационная защита"</p>
+                </div>
+                
+                <div class="card-body">
+                    <div class="card-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-map-marker-alt"></i> Екатеринбург
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-briefcase"></i> Полная занятость
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i> Опыт от 3 лет
+                        </div>
+                    </div>
+                    
+                    <p class="card-description">
+                        Крупная компания ищет специалиста по кибербезопасности. Обязанности: анализ угроз, разработка защитных мер, проведение аудитов.
+                    </p>
+                </div>
+                
+                <div class="card-footer">
+                    <div class="salary">от 180 000 ₽</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+            </article> -->
+            
+            <!-- Вакансия 6 -->
+            <!-- <article class="vacancy-card">
+                <div class="card-header">
+                    <h2 class="card-title">Дизайнер образовательных программ</h2>
+                    <p class="card-subtitle">ЦОПП15</p>
+                </div>
+                
+                <div class="card-body">
+                    <div class="card-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-map-marker-alt"></i> Москва
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-briefcase"></i> Полная занятость
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i> Опыт от 1 года
+                        </div>
+                    </div>
+                    
+                    <p class="card-description">
+                        Разработка образовательных программ для цифровых профессий. Требуется опыт в педагогическом дизайне, знание современных образовательных технологий.
+                    </p>
+                </div>
+                
+                <div class="card-footer">
+                    <div class="salary">от 100 000 ₽</div>
+                    <a href="#" class="btn-apply">Откликнуться</a>
+                </div>
+            </article> -->
+        </section>
+        
+        <section class="pagination">
+            <a href="#" class="pagination-item active">1</a>
+            <a href="#" class="pagination-item">2</a>
+            <a href="#" class="pagination-item">3</a>
+            <a href="#" class="pagination-item">4</a>
+            <a href="#" class="pagination-item">
+                <i class="fas fa-chevron-right"></i>
+            </a>
+        </section>
+    </main>
+    
+    <!-- Подвал сайта -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>О ЦОПП15</h3>
+                <p>Центр опережающей профессиональной подготовки - инновационная площадка для получения актуальных профессиональных навыков.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-vk"></i>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Навигация</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Главная</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Обучение</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Вакансии</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Работодателям</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Новости</a></li>
+                </ul>
+            </div>
+            
+           <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> г. Владикавказ, ул. Галковского, дом 221</a></li>
+                        <li><a href="tel:+78672511238"><i class="fas fa-phone"></i> +7 (8672) 51-12-38</a></li>
+                        <li><a href="mailto:copp15@mail.ru"><i class="fas fa-envelope"></i> copp15@mail.ru</a></li>
+                    </ul>
+                </div>
+        </div>
+        
+        <div class="copyright">
+            © 2023 ЦОПП15. Все права защищены.
+        </div>
+    </footer>
+    
+    <script>
+        // Имитация функционала фильтрации
+        document.querySelectorAll('.filter-tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+        
+        // Имитация поиска
+        const searchForm = document.querySelector('.search-form');
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const searchTerm = document.getElementById('search').value;
+            const category = document.getElementById('category').value;
+            const experience = document.getElementById('experience').value;
+            
+            alert(`Ищем вакансии по запросу: ${searchTerm}\nСфера: ${category || 'все'}\nОпыт: ${experience || 'любой'}`);
+        });
+        
+        // Имитация отклика на вакансию
+        document.querySelectorAll('.btn-apply').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const jobTitle = this.closest('.vacancy-card').querySelector('.card-title').textContent;
+                alert(`Вы откликаетесь на вакансию: "${jobTitle}"\nДля продолжения необходимо авторизоваться`);
+            });
+        });
+    </script>
+</body>
+</html>

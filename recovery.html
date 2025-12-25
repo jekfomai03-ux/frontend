@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Восстановление пароля</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header {
+            background: linear-gradient(90deg, #4776E6 0%, #8E54E9 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #444;
+            font-size: 15px;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+            font-size: 18px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            border: 2px solid #e1e1e1;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+        
+        .form-group input:focus {
+            border-color: #4776E6;
+            box-shadow: 0 0 0 3px rgba(71, 118, 230, 0.2);
+        }
+        
+        .form-group input:focus + i {
+            color: #4776E6;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(90deg, #4776E6 0%, #8E54E9 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(71, 118, 230, 0.4);
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(71, 118, 230, 0.5);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .back-to-login {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 15px;
+            color: #555;
+        }
+        
+        .back-to-login a {
+            color: #4776E6;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        
+        .back-to-login a:hover {
+            text-decoration: underline;
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .success-message i {
+            font-size: 60px;
+            color: #4BB543;
+            margin-bottom: 20px;
+        }
+        
+        .success-message h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        
+        .success-message p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #e1e1e1;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: #4BB543;
+            border-radius: 3px;
+            transition: width 0.5s linear;
+        }
+        
+        .return-btn {
+            background: #f0f0f0;
+            color: #333;
+            border: 1px solid #ddd;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 15px;
+        }
+        
+        .return-btn:hover {
+            background: #e0e0e0;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+                border-radius: 15px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 25px 15px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-key"></i> Восстановление пароля</h1>
+            <p>Введите ваш email, чтобы получить инструкции</p>
+        </div>
+        
+        <div class="content" id="formSection">
+            <form id="passwordResetForm">
+                <div class="form-group">
+                    <label for="email">Ваш Email</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="example@mail.com" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span id="btnText">Отправить инструкции</span>
+                    <i class="fas fa-spinner fa-spin" id="spinner" style="display: none;"></i>
+                </button>
+            </form>
+            
+            <div class="back-to-login">
+                <p>Вспомнили пароль? <a href="#" id="backLink">Вернуться к входу</a></p>
+            </div>
+        </div>
+        
+        <div class="success-message" id="successSection">
+            <i class="fas fa-check-circle"></i>
+            <h2>Инструкции отправлены!</h2>
+            <p>Мы отправили инструкции по восстановлению пароля на ваш email.</p>
+            <p>Эта вкладка закроется автоматически через <span id="countdown">5</span> секунд...</p>
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+            <button class="return-btn" id="returnNowBtn">Вернуться сейчас</button>
+        </div>
+    </div>
+
+    <script>
+        // Обработчик для кнопки "Вернуться к входу"
+        document.getElementById('backLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            goBackToLogin();
+        });
+        
+        // Обработчик для кнопки "Вернуться сейчас"
+        document.getElementById('returnNowBtn').addEventListener('click', function() {
+            goBackToLogin();
+        });
+        
+        // Функция для возврата на предыдущую вкладку
+        function goBackToLogin() {
+            // Проверяем, есть ли предыдущая страница в истории
+            if (history.length > 1) {
+                history.back();
+            } else {
+                // Если нет истории, просто закрываем вкладку
+                window.close();
+            }
+        }
+        
+        // Обработчик отправки формы
+        document.getElementById('passwordResetForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Получаем email
+            const email = document.getElementById('email').value;
+            
+            // Показываем спиннер
+            const submitBtn = document.getElementById('submitBtn');
+            const spinner = document.getElementById('spinner');
+            const btnText = document.getElementById('btnText');
+            
+            submitBtn.disabled = true;
+            btnText.textContent = 'Отправка...';
+            spinner.style.display = 'inline-block';
+            
+            // Имитируем задержку отправки данных
+            setTimeout(() => {
+                // Скрываем форму и показываем сообщение об успехе
+                document.getElementById('formSection').style.display = 'none';
+                document.getElementById('successSection').style.display = 'block';
+                
+                // Запускаем таймер для возврата на предыдущую вкладку
+                let seconds = 5;
+                const countdownElement = document.getElementById('countdown');
+                const progressBar = document.getElementById('progressBar');
+                
+                const timer = setInterval(() => {
+                    seconds--;
+                    countdownElement.textContent = seconds;
+                    progressBar.style.width = `${(5 - seconds) * 20}%`;
+                    
+                    if (seconds <= 0) {
+                        clearInterval(timer);
+                        goBackToLogin();
+                    }
+                }, 1000);
+            }, 1500);
+        });
+        
+        // Валидация email в реальном времени
+        document.getElementById('email').addEventListener('input', function() {
+            const email = this.value;
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (regex.test(email)) {
+                this.style.borderColor = '#4BB543';
+            } else {
+                this.style.borderColor = '#e1e1e1';
+            }
+        });
+    </script>
+</body>
+</html>

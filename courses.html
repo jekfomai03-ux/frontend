@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Каталог курсов | ЦОПП РСО-Алания</title>
+	<meta name="description" content="Каталог профессиональных курсов и программ обучения в ЦОПП РСО-Алания. IT, дизайн, маркетинг и другие направления.">
+	<meta name="keywords" content="курсы, обучение, IT, программирование, дизайн, маркетинг, Владикавказ, ЦОПП">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="style.css">
+	<script src="courses-data.js" onerror="console.error('Ошибка загрузки courses-data.js')"></script>
+</head>
+<body>
+		<!-- <div class="top-bar">
+    <div class="top-container">
+        <div class="contacts">
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>+7 (8672) 51-12-38</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>copp15@mail.ru</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>г. Владикавказ, ул. Галковского, дом 221</span>
+            </div>
+        </div>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-vk"></i></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+
+</div> -->
+
+<header class="main-header">
+    <div class="header-containers">
+        <div class="logo">
+            <img src="images/copp.png" alt="Логотип">
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="information.html" class="nav-link">О центре</a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">Программы</a>
+                <div class="dropdown">
+                    <a href="#" class="dropdown-item">Для школьников</a>
+                    <a href="#" class="dropdown-item">Для студентов</a>
+                    <a href="#" class="dropdown-item">Для взрослых</a>
+                    <a href="voting.html" class="dropdown-item">Пройти опрос/тест</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="project.html" class="nav-link">Проекты</a>
+                <div class="dropdown">
+                    <a href="#" class="dropdown-item">Билет в будущее</a>
+                    <a href="#" class="dropdown-item">Содействие занятости</a>
+                    <a href="#" class="dropdown-item">Единая модель профориентации</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="news.html" class="nav-link">Новости</a>
+            </li>
+        </ul>
+
+        <div class="header-actions">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Поиск...">
+            </div>
+            <!-- Кнопка входа для неавторизованных пользователей -->
+            <a href="etrance.html" class="btn-login" id="loginButton" aria-label="Войти в систему">
+                <span>Войти</span>
+            </a>
+
+            <!-- Кнопка профиля для авторизованных пользователей -->
+            <div class="user-menu" id="userMenu" style="display: none;">
+                <a href="profill.html" class="btn-profile" id="profileButton">
+                    <span id="userName">Пользователь</span>
+                </a>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="profill.html" class="dropdown-item">
+                        Профиль
+                    </a>
+                    <a href="#" class="dropdown-item logout-link">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Выйти
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="burger-menu" id="burgerMenu">
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+        </div>
+    </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+    <div class="close-menu" id="closeMenu">
+        <i class="fas fa-times"></i>
+    </div>
+    <ul class="mobile-nav">
+        <li class="mobile-nav-item">
+            <a href="information.html" class="mobile-nav-link">О центре</a>
+        </li>
+        <li class="mobile-nav-item">
+            <div class="mobile-dropdown-toggle">
+                <span>Программы</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="mobile-dropdown">
+                <a href="#" class="mobile-dropdown-item">Для школьников</a>
+                <a href="#" class="mobile-dropdown-item">Для студентов</a>
+                <a href="#" class="mobile-dropdown-item">Для взрослых</a>
+                <a href="#" class="mobile-dropdown-item">Для пенсионеров</a>
+                <a href="#" class="mobile-dropdown-item">Корпоративное обучение</a>
+            </div>
+        </li>
+        <li class="mobile-nav-item">
+            <div class="mobile-dropdown-toggle">
+                <span>Проекты</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="mobile-dropdown">
+                <a href="#" class="mobile-dropdown-item">Первая профессия школьника</a>
+                <a href="#" class="mobile-dropdown-item">Содействие занятости</a>
+                <a href="#" class="mobile-dropdown-item">Каникулы с ЦОПП</a>
+                <a href="#" class="mobile-dropdown-item">Профессиональное обучение</a>
+            </div>
+        </li>
+        <li class="mobile-nav-item">
+            <a href="news.html" class="mobile-nav-link">Новости</a>
+        </li>
+        <li class="mobile-nav-item">
+            <a href="сalendar.html" class="mobile-nav-link">Календарь</a>
+        </li>
+        <li class="mobile-nav-item">
+            <a href="contacts.html" class="mobile-nav-link">Контакты</a>
+        </li>
+        <li class="mobile-nav-item">
+            <a href="registr.html" class="mobile-nav-link">Войти</a>
+        </li>
+    </ul>
+</div>
+	
+	<section class="catalog-section">
+		<div class="container">
+			<div class="section-header">
+				<h2 class="section-title">Каталог курсов</h2>
+			</div>
+			
+			<div class="catalog-container">
+				<div class="courses">
+					
+					<div class="courses-grid" id="coursesGrid">
+						<!-- Карточки курсов будут сгенерированы динамически -->
+					</div>
+					
+				</div>
+				
+				<!-- <div class="pagination">
+					<button class="pagination-button disabled">
+						<i class="fas fa-chevron-left"></i>
+					</button>
+					<button class="pagination-button active">1</button>
+					<button class="pagination-button">2</button>
+					<button class="pagination-button">3</button>
+					<button class="pagination-button">
+						<i class="fas fa-ellipsis-h"></i>
+					</button>
+					<button class="pagination-button">8</button>
+					<button class="pagination-button">
+						<i class="fas fa-chevron-right"></i>
+					</button>
+				</div> -->
+			</div>
+		</div>
+	</div>
+</section>
+
+<footer>
+	<div class="container">
+		<div class="footer-content">
+			<div class="footer-column">
+				<h3 class="footer-title">О центре</h3>
+				<p>Мы предоставляем качественное профессиональное обучение и переподготовку по востребованным специальностям.</p>
+				<div class="footer-meta" style="margin-top: 15px;">
+					<p><i class="fas fa-phone"></i> +7 (900) 123-45-67</p>
+					<p><i class="fas fa-envelope"></i> info@prof-edu.ru</p>
+					<p><i class="fas fa-map-marker-alt"></i> г. Владикавказ, ул. Промышленная, 15</p>
+				</div>
+			</div>
+			
+			<div class="footer-column">
+				<h3 class="footer-title">Категории курсов</h3>
+				<ul class="footer-links">
+					<li><a href="#">Строительные специальности</a></li>
+					<li><a href="#">Транспорт и логистика</a></li>
+					<li><a href="#">Промышленные профессии</a></li>
+					<li><a href="#">IT и цифровые технологии</a></li>
+					<li><a href="#">Безопасность и охрана труда</a></li>
+				</ul>
+			</div>
+			
+			<div class="footer-column">
+				<h3 class="footer-title">Полезные ссылки</h3>
+				<ul class="footer-links">
+					<li><a href="#">О центре</a></li>
+					<li><a href="#">Новости</a></li>
+					<li><a href="#">Лицензии и сертификаты</a></li>
+					<li><a href="#">Вакансии</a></li>
+					<li><a href="#">Контакты</a></li>
+				</ul>
+			</div>
+		</div>
+		
+		<div class="copyright">
+			<p>© 2023 Центр профессионального обучения PROF-EDU. Все права защищены.</p>
+		</div>
+	</div>
+</footer>
+</body>
+<style>
+	.catalog-section {
+		padding: 40px 0;
+	}
+	
+	.section-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 30px;
+	}
+	
+	.section-title {
+		font-size: 2.2rem;
+		color: #1a2a6c;
+		font-weight: 700;
+		position: relative;
+	}
+	
+	.section-title::after {
+		content: "";
+		position: absolute;
+		bottom: -10px;
+		left: 0;
+		width: 80px;
+		height: 4px;
+		background: #ff6b00;
+		border-radius: 2px;
+	}
+	
+	.catalog-container {
+		width: 100%;
+	}
+	
+	
+	/* Карточки курсов */
+	.courses {
+		width: 100%;
+	}
+	
+	.courses-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 25px;
+	}
+	
+	.sort-select {
+		padding: 10px 15px;
+		border: 1px solid #ddd;
+		border-radius: 5px;
+		font-size: 1rem;
+		background: white;
+	}
+	
+	.courses-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 30px;
+		margin-bottom: 40px;
+	}
+	
+	.course-card {
+		background: white;
+		border-radius: 10px;
+		overflow: hidden;
+		box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+		transition: transform 0.3s, box-shadow 0.3s;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+	}
+	
+	.course-card:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+	}
+	
+	.course-image {
+		height: 180px;
+		background: linear-gradient(45deg, #1a2a6c, #004e92);
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+	}
+	
+	.course-image img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+	
+	.course-image i {
+		font-size: 4rem;
+		color: rgba(255, 255, 255, 0.2);
+	}
+	
+	.course-tag {
+		position: absolute;
+		top: 15px;
+		right: 15px;
+		background: #ff6b00;
+		color: white;
+		padding: 5px 12px;
+		border-radius: 20px;
+		font-size: 0.85rem;
+		font-weight: 500;
+	}
+	
+	.course-content {
+		padding: 20px;
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+	}
+	
+	.course-title {
+		font-size: 1.2rem;
+		font-weight: 600;
+		margin-bottom: 10px;
+		color: #1a2a6c;
+	}
+	
+	.course-description {
+		color: #666;
+		font-size: 0.95rem;
+		margin-bottom: 15px;
+		flex: 1;
+	}
+	
+	.course-meta {
+		display: flex;
+		justify-content: space-between;
+		color: #777;
+		font-size: 0.9rem;
+		margin-bottom: 15px;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+	
+	.course-meta-item {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+	}
+	
+	.course-price {
+		font-size: 1.3rem;
+		font-weight: 700;
+		color: #1a2a6c;
+		margin-bottom: 15px;
+	}
+	
+	.free-price {
+		color: #0e9f6e;
+	}
+	
+	.course-button {
+		background: #1a2a6c;
+		color: white;
+		border: none;
+		padding: 10px 15px;
+		border-radius: 5px;
+		font-weight: 500;
+		cursor: pointer;
+		transition: background 0.3s;
+		text-align: center;
+		text-decoration: none;
+		display: block;
+	}
+	
+	.course-button:hover {
+		background: #0e1a4a;
+	}
+	
+	/* Пагинация */
+	.pagination {
+		display: flex;
+		justify-content: center;
+		gap: 10px;
+		margin-top: 30px;
+	}
+	
+	.pagination-button {
+		width: 40px;
+		height: 40px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border: 1px solid #ddd;
+		border-radius: 5px;
+		background: white;
+		cursor: pointer;
+		transition: all 0.3s;
+		font-weight: 500;
+	}
+	
+	.pagination-button:hover, .pagination-button.active {
+		background: #1a2a6c;
+		color: white;
+		border-color: #1a2a6c;
+	}
+	
+	.pagination-button.disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+	
+	footer {
+		background: #1a2a6c;
+		color: white;
+		padding: 40px 0 20px;
+		margin-top: 50px;
+	}
+	
+	.footer-content {
+		display: flex;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 30px;
+		margin-bottom: 30px;
+	}
+	
+	.footer-column {
+		flex: 1;
+		min-width: 200px;
+	}
+	
+	.footer-title {
+		font-size: 1.2rem;
+		margin-bottom: 20px;
+		font-weight: 600;
+		position: relative;
+		padding-bottom: 10px;
+	}
+	
+	.footer-title::after {
+		content: "";
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		width: 40px;
+		height: 3px;
+		background: #ff6b00;
+	}
+	
+	.footer-links {
+		list-style: none;
+	}
+	
+	.footer-links li {
+		margin-bottom: 12px;
+	}
+	
+	.footer-links a {
+		color: #ccc;
+		text-decoration: none;
+		transition: color 0.3s;
+	}
+	
+	.footer-links a:hover {
+		color: white;
+	}
+	
+	.copyright {
+		text-align: center;
+		padding-top: 20px;
+		border-top: 1px solid rgba(255,255,255,0.1);
+		color: #aaa;
+		font-size: 0.9rem;
+	}
+	
+	@media (max-width: 768px) {
+		.section-header {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 15px;
+		}
+		
+		.courses-header {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 15px;
+		}
+	}
+	
+	@media (max-width: 576px) {
+		.courses-grid {
+			grid-template-columns: 1fr;
+		}
+		
+		.footer-column {
+			min-width: 100%;
+		}
+	}
+</style>
+<script>
+	// Функция для обработки ошибок загрузки изображений курсов
+	window.handleCourseImageError = function(img) {
+		const svgContent = `<svg width="400" height="250" xmlns="http://www.w3.org/2000/svg">
+			<rect width="100%" height="100%" fill="#1a2a6c"/>
+			<rect x="150" y="80" width="100" height="80" rx="5" fill="#004e92" opacity="0.5"/>
+			<circle cx="200" cy="120" r="20" fill="#ffffff" opacity="0.3"/>
+			<text x="50%" y="170" font-family="Arial, sans-serif" font-size="14" fill="#ffffff" 
+				  text-anchor="middle" opacity="0.8">Course</text>
+		</svg>`;
+		const svgPlaceholder = `data:image/svg+xml;base64,${btoa(svgContent)}`;
+		img.src = svgPlaceholder;
+		img.onerror = null; // Предотвращаем бесконечный цикл
+	};
+
+	const burgerMenu = document.getElementById('burgerMenu');
+	const mobileMenu = document.getElementById('mobileMenu');
+	const closeMenu = document.getElementById('closeMenu');
+	
+	// Открытие мобильного меню
+	burgerMenu.addEventListener('click', () => {
+		mobileMenu.classList.toggle('active');
+		burgerMenu.classList.toggle('active');
+		document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+	});
+	
+	// Закрытие мобильного меню
+	closeMenu.addEventListener('click', () => {
+		mobileMenu.classList.remove('active');
+		burgerMenu.classList.remove('active');
+		document.body.style.overflow = 'auto';
+	});
+	
+	// Выпадающие списки в мобильном меню
+	const dropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+	
+	dropdownToggles.forEach(toggle => {
+		toggle.addEventListener('click', function() {
+			const dropdown = this.nextElementSibling;
+			const icon = this.querySelector('i');
+			
+			if (dropdown.style.display === 'block') {
+				dropdown.style.display = 'none';
+				icon.classList.remove('rotated');
+			} else {
+				dropdown.style.display = 'block';
+				icon.classList.add('rotated');
+			}
+		});
+	});
+	
+	// Закрытие меню при клике вне области
+	document.addEventListener('click', (e) => {
+		if (!mobileMenu.contains(e.target) && 
+			!burgerMenu.contains(e.target) && 
+			mobileMenu.classList.contains('active')) {
+			mobileMenu.classList.remove('active');
+		burgerMenu.classList.remove('active');
+		document.body.style.overflow = 'auto';
+	}
+});
+	
+	// Закрытие меню при клике на пункт (кроме выпадающих)
+	const mobileNavLinks = document.querySelectorAll('.mobile-nav-link, .mobile-dropdown-item');
+	mobileNavLinks.forEach(link => {
+		link.addEventListener('click', (e) => {
+			if (!link.classList.contains('mobile-dropdown-toggle')) {
+				mobileMenu.classList.remove('active');
+				burgerMenu.classList.remove('active');
+				document.body.style.overflow = 'auto';
+			}
+		});
+	});
+	
+	// Эффекты для настольного меню
+	const navItems = document.querySelectorAll('.nav-item');
+	navItems.forEach(item => {
+		item.addEventListener('mouseenter', function() {
+			this.querySelector('.nav-link').style.color = '#ff6b00';
+		});
+		
+		item.addEventListener('mouseleave', function() {
+			this.querySelector('.nav-link').style.color = '#003366';
+		});
+	});
+	
+	// Эффект для поиска
+	const searchInput = document.querySelector('.search-input');
+	if (searchInput) {
+		searchInput.addEventListener('focus', function() {
+			this.parentNode.style.transform = 'scale(1.05)';
+		});
+		
+		searchInput.addEventListener('blur', function() {
+			this.parentNode.style.transform = 'scale(1)';
+		});
+	}
+	// Простой скрипт для пагинации
+	document.querySelectorAll('.pagination-button:not(.disabled)').forEach(button => {
+		button.addEventListener('click', function() {
+			if(this.classList.contains('active')) return;
+			
+			document.querySelector('.pagination-button.active').classList.remove('active');
+			this.classList.add('active');
+			
+			// Здесь обычно будет загрузка новой страницы
+		});
+	});
+	
+	
+	// Резервные данные курсов (если courses-data.js не загрузился)
+	const fallbackCoursesData = [
+		{
+			id: 1,
+			title: "Программа профессиональной подготовки/переподготовки по профессии рабочего «Машинист бульдозера»",
+			description: "Программа профессиональной подготовки/переподготовки по профессии рабочего «Машинист бульдозера»",
+			hours: "640 ак. ч.",
+			duration: "6 месяцев",
+			type: "Переподготовка",
+			price: "Бесплатно",
+			isFree: true,
+			tag: "Бесплатно",
+			icon: "fas fa-laptop-code",
+			link: "detailes.html"
+		},
+		{
+			id: 2,
+			title: "Программа профессиональной подготовки/переподготовки по профессии рабочего «Машинист бульдозера»",
+			description: "Программа профессиональной подготовки/переподготовки по профессии рабочего «Машинист бульдозера»",
+			hours: "640 ак. ч.",
+			duration: "6 месяцев",
+			type: "Переподготовка",
+			price: "Бесплатно",
+			isFree: true,
+			tag: "Бесплатно",
+			icon: "fas fa-laptop-code",
+			link: "detailes.html"
+		},
+		{
+			id: 3,
+			title: "Программа профессиональной подготовки/переподготовки по профессии рабочего «Машинист бульдозера»",
+			description: "Программа профессиональной подготовки/переподготовки по профессии рабочего «Машинист бульдозера»",
+			hours: "640 ак. ч.",
+			duration: "6 месяцев",
+			type: "Переподготовка",
+			price: "Бесплатно",
+			isFree: true,
+			tag: "Бесплатно",
+			icon: "fas fa-laptop-code",
+			link: "detailes.html"
+		}
+	];
+	
+	// Функция для создания карточки курса
+	function createCourseCard(course) {
+		const card = document.createElement('div');
+		card.className = 'course-card';
+		
+		// Создаем плейсхолдер для изображения
+		const courseImageHTML = course.icon && course.icon.includes('http') 
+			? `<img src="${course.icon}" alt="${course.title}" onerror="handleCourseImageError(this)">`
+			: course.icon 
+				? `<img src="${course.icon}" alt="${course.title}" onerror="handleCourseImageError(this)">`
+				: `<div style="display: flex; align-items: center; justify-content: center; height: 100%;">
+					<i class="fas fa-graduation-cap" style="font-size: 4rem; color: rgba(255, 255, 255, 0.3);"></i>
+				   </div>`;
+		
+		card.innerHTML = `
+			<div class="course-image">
+				${courseImageHTML}
+				${course.tag ? `<div class="course-tag">${course.tag}</div>` : ''}
+			</div>
+			<div class="course-content">
+				<h3 class="course-title">${course.title}</h3>
+				<p class="course-description">${course.description}</p>
+				<div class="course-meta">
+					<div class="course-meta-item">
+						<i class="far fa-clock"></i> ${course.hours}
+					</div>
+					<div class="course-meta-item">
+						<i class="fas fa-user-graduate"></i> ${course.type}
+					</div>
+				</div>
+				<div class="course-price ${course.isFree ? 'free-price' : ''}">${course.price}</div>
+				<a href="${course.link}?course=${course.id}" class="course-button">Подробнее</a>
+			</div>
+		`;
+		return card;
+	}
+	
+	// Функция для отображения курсов
+	function displayCourses(courses) {
+		const grid = document.getElementById('coursesGrid');
+		grid.innerHTML = '';
+		
+		courses.forEach(course => {
+			const card = createCourseCard(course);
+			grid.appendChild(card);
+		});
+	}
+	
+	// Функция для получения всех курсов (если не загрузился courses-data.js)
+	function getAllCourses() {
+		if (typeof coursesData !== 'undefined') {
+			return coursesData;
+		}
+		// Fallback - используем резервные данные
+		console.warn('courses-data.js не загружен, используем резервные данные');
+		return fallbackCoursesData;
+	}
+	
+	// Функция для получения курса по ID (если не загрузился courses-data.js)
+	function getCourseById(courseId) {
+		if (typeof coursesData !== 'undefined') {
+			return coursesData.find(course => course.id === parseInt(courseId));
+		}
+		// Fallback - используем резервные данные
+		console.warn('courses-data.js не загружен, используем резервные данные');
+		return fallbackCoursesData.find(course => course.id === parseInt(courseId));
+	}
+	
+	// Инициализация при загрузке страницы
+	document.addEventListener('DOMContentLoaded', function() {
+		console.log('DOM загружен');
+		console.log('coursesData доступен:', typeof coursesData !== 'undefined');
+		console.log('fallbackCoursesData доступен:', typeof fallbackCoursesData !== 'undefined');
+		
+		const courses = getAllCourses();
+		console.log('Загружено курсов:', courses.length);
+		displayCourses(courses);
+	});
+	
+	// User Dropdown функционал
+	document.addEventListener('DOMContentLoaded', function() {
+		const profileButton = document.getElementById('profileButton');
+		const userDropdown = document.getElementById('userDropdown');
+		const logoutLink = document.querySelector('.logout-link');
+		
+		if (profileButton && userDropdown) {
+			// Открытие/закрытие dropdown
+			profileButton.addEventListener('click', function(e) {
+				e.preventDefault();
+				e.stopPropagation();
+				userDropdown.classList.toggle('show');
+			});
+			
+			// Закрытие dropdown при клике вне его
+			document.addEventListener('click', function(e) {
+				if (!profileButton.contains(e.target) && !userDropdown.contains(e.target)) {
+					userDropdown.classList.remove('show');
+				}
+			});
+			
+			// Закрытие dropdown при нажатии Escape
+			document.addEventListener('keydown', function(e) {
+				if (e.key === 'Escape') {
+					userDropdown.classList.remove('show');
+				}
+			});
+			
+			// Обработка выхода
+			if (logoutLink) {
+				logoutLink.addEventListener('click', function(e) {
+					e.preventDefault();
+					
+					// Показываем подтверждение
+					if (confirm('Вы уверены, что хотите выйти?')) {
+						// Здесь можно добавить логику выхода
+						// Например, очистка localStorage, перенаправление и т.д.
+						localStorage.removeItem('userToken');
+						localStorage.removeItem('userData');
+						
+						// Перезагружаем страницу
+						setTimeout(() => {
+							window.location.reload();
+						}, 1000);
+					}
+				});
+			}
+			
+			// Анимация при наведении на элементы dropdown
+			const dropdownItems = userDropdown.querySelectorAll('.dropdown-item');
+			dropdownItems.forEach(item => {
+				item.addEventListener('mouseenter', function() {
+					this.style.transform = 'translateX(5px)';
+				});
+				
+				item.addEventListener('mouseleave', function() {
+					this.style.transform = 'translateX(0)';
+				});
+			});
+		}
+	});
+	
+	// Динамическая загрузка auth-manager.js с обработкой ошибок
+	const authScript = document.createElement('script');
+	authScript.src = 'auth-manager.js';
+	authScript.onerror = function() {
+		console.warn('auth-manager.js не загружен, работаем без него');
+	};
+	document.body.appendChild(authScript);
+</script>

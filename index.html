@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>lay test</title>
+	<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<script src="auth-manager.js"></script>
+</head>
+<body>
+		<!-- <div class="top-bar">
+    <div class="top-container">
+        <div class="contacts">
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>+7 (8672) 51-12-38</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>copp15@mail.ru</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>г. Владикавказ, ул. Галковского, дом 221</span>
+            </div>
+        </div>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-vk"></i></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+</div> -->
+
+<header class="main-header">
+    <div class="header-containers">
+        <div class="logo">
+            <img src="images/copp.png" alt="Логотип">
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="information.html" class="nav-link">О центре</a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">Программы</a>
+                <div class="dropdown">
+                    <a href="#" class="dropdown-item">Для школьников</a>
+                    <a href="#" class="dropdown-item">Для студентов</a>
+                    <a href="#" class="dropdown-item">Для взрослых</a>
+                    <a href="voting.html" class="dropdown-item">Пройти опрос/тест</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="project.html" class="nav-link">Проекты</a>
+                <div class="dropdown">
+                    <a href="#" class="dropdown-item">Билет в будущее</a>
+                    <a href="#" class="dropdown-item">Содействие занятости</a>
+                    <a href="#" class="dropdown-item">Единая модель профориентации</a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="news.html" class="nav-link">Новости</a>
+            </li>
+        </ul>
+
+        <div class="header-actions">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Поиск...">
+            </div>
+            <!-- Кнопка входа для неавторизованных пользователей -->
+            <a href="etrance.html" class="btn-login" id="loginButton" aria-label="Войти в систему">
+                <span>Войти</span>
+            </a>
+
+            <!-- Кнопка профиля для авторизованных пользователей -->
+            <div class="user-menu" id="userMenu" style="display: none;">
+                <a href="profill.html" class="btn-profile" id="profileButton">
+                    <span id="userName">Пользователь</span>
+                </a>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="profill.html" class="dropdown-item">
+                        <i class="fas fa-user-circle"></i>
+                        Профиль
+                    </a>
+                    <a href="#" class="dropdown-item logout-link">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Выйти
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="burger-menu" id="burgerMenu">
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+        </div>
+    </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+    <div class="close-menu" id="closeMenu">
+        <i class="fas fa-times"></i>
+    </div>
+    <ul class="mobile-nav">
+        <li class="mobile-nav-item">
+            <a href="information.html" class="mobile-nav-link">О центре</a>
+        </li>
+        <li class="mobile-nav-item">
+            <div class="mobile-dropdown-toggle">
+                <span>Программы</span>
+            </div>
+            <div class="mobile-dropdown">
+                <a href="#" class="mobile-dropdown-item">Для школьников</a>
+                <a href="#" class="mobile-dropdown-item">Для студентов</a>
+                <a href="#" class="mobile-dropdown-item">Для взрослых</a>
+                <a href="#" class="mobile-dropdown-item">Для пенсионеров</a>
+                <a href="#" class="mobile-dropdown-item">Корпоративное обучение</a>
+            </div>
+        </li>
+        <li class="mobile-nav-item">
+            <div class="mobile-dropdown-toggle">
+                <span>Проекты</span>
+            </div>
+            <div class="mobile-dropdown">
+                <a href="#" class="mobile-dropdown-item">Первая профессия школьника</a>
+                <a href="#" class="mobile-dropdown-item">Содействие занятости</a>
+                <a href="#" class="mobile-dropdown-item">Каникулы с ЦОПП</a>
+                <a href="#" class="mobile-dropdown-item">Профессиональное обучение</a>
+            </div>
+        </li>
+        <li class="mobile-nav-item">
+            <a href="news.html" class="mobile-nav-link">Новости</a>
+        </li>
+        <li class="mobile-nav-item">
+            <a href="сalendar.html" class="mobile-nav-link">Календарь</a>
+        </li>
+        <li class="mobile-nav-item">
+            <a href="contacts.html" class="mobile-nav-link">Контакты</a>
+        </li>
+        <li class="mobile-nav-item">
+            <a href="registr.html" class="mobile-nav-link">Войти</a>
+        </li>
+    </ul>
+</div>
+	<main>
+				<section class="reviews">
+	<div class="reviews__slides">
+		<div class="reviews__slide-img _slide">
+			<img src="images/fon.jpg" alt="Фон ЦОПП">
+		</div>
+	</div>
+	<div class="container reviews__flex">
+		<div class="reviews__info-left">
+			<div class="reviews__title-wrap">
+				<span class="reviews__info-text">
+					ЦОПП <br>Республика Северная Осетия-Алания
+				</span>
+				<div class="reviews__underline"></div>
+			</div>
+			<h2 class="reviews__info-title">
+				Делаем образование доступным для всех
+			</h2>
+			<a href="courses.html" class="g-btn inform__title-detail">
+				Выбери свой курс!
+			</a>
+		</div>
+		 <div class="reviews__info-right">
+			<img src="images/Image(1).png" alt="Изображение ЦОПП">
+		</div> 
+	</div>
+</section>
+
+
+
+
+<!-- <div class="reviews__slide-img _slide">
+			<img src="images/bg2.png" alt="">
+		</div>
+		<div class="reviews__slide-img _slide">
+			<img src="images/constr_bg.png" alt="">
+		</div> -->		<section class="container container-flex">
+	<div class="partners">
+		<h3 class="partners__title">Наши партнеры</h3>
+		<div class="partners-slider"> 
+			<div class="slider-track">
+				<!-- Первый набор партнеров -->
+				<div class="slide"><a href="https://1c.ru" target="_blank" rel="noopener noreferrer"><img src="images/1C.jpg" alt="1C"></a></div>
+				<div class="slide"><a href="https://akademia.ru" target="_blank" rel="noopener noreferrer"><img src="images/akademia.jpg" alt="Академия"></a></div>
+				<div class="slide"><a href="https://alabuga.ru/ru/" target="_blank" rel="noopener noreferrer"><img src="images/alabuga.jpg" alt="Алабуга"></a></div>
+				<div class="slide"><a href="https://ametist-vlad.com/" target="_blank" rel="noopener noreferrer"><img src="images/ametist.jpg" alt="Аметист"></a></div>
+				<div class="slide"><a href="https://edinstvo.ru" target="_blank" rel="noopener noreferrer"><img src="images/edinstvo.jpg" alt="Единство"></a></div>
+				<div class="slide"><a href="https://teatrnarty.ru/" target="_blank" rel="noopener noreferrer"><img src="images/narti.jpg" alt="Нарты"></a></div>
+				<div class="slide"><a href="https://opora.ru" target="_blank" rel="noopener noreferrer"><img src="images/opora.jpg" alt="Опора"></a></div>
+				<div class="slide"><a href="https://ao-pobedit.ru/" target="_blank" rel="noopener noreferrer"><img src="images/pobedit.jpg" alt="Победит"></a></div>
+				<div class="slide"><a href="https://zavod-razryad.ru/" target="_blank" rel="noopener noreferrer"><img src="images/razriad.jpg" alt="Разряд"></a></div>
+				<div class="slide"><a href="https://vgtrk.ru" target="_blank" rel="noopener noreferrer"><img src="images/vgtrk.jpg" alt="ВГТРК"></a></div>
+				<div class="slide"><a href="https://zo-kavkaz.ru/" target="_blank" rel="noopener noreferrer"><img src="images/zaria.jpg" alt="Заря"></a></div>
+
+				<!-- Второй набор (дубликат для бесконечной анимации) -->
+				<div class="slide"><a href="https://1c.ru" target="_blank" rel="noopener noreferrer"><img src="images/1C.jpg" alt="1C"></a></div>
+				<div class="slide"><a href="https://akademia.ru" target="_blank" rel="noopener noreferrer"><img src="images/akademia.jpg" alt="Академия"></a></div>
+				<div class="slide"><a href="https://alabuga.ru/ru/" target="_blank" rel="noopener noreferrer"><img src="images/alabuga.jpg" alt="Алабуга"></a></div>
+				<div class="slide"><a href="https://ametist-vlad.com/" target="_blank" rel="noopener noreferrer"><img src="images/ametist.jpg" alt="Аметист"></a></div>
+				<div class="slide"><a href="https://edinstvo.ru" target="_blank" rel="noopener noreferrer"><img src="images/edinstvo.jpg" alt="Единство"></a></div>
+				<div class="slide"><a href="https://teatrnarty.ru/" target="_blank" rel="noopener noreferrer"><img src="images/narti.jpg" alt="Нарты"></a></div>
+				<div class="slide"><a href="https://opora.ru" target="_blank" rel="noopener noreferrer"><img src="images/opora.jpg" alt="Опора"></a></div>
+				<div class="slide"><a href="https://ao-pobedit.ru/" target="_blank" rel="noopener noreferrer"><img src="images/pobedit.jpg" alt="Победит"></a></div>
+				<div class="slide"><a href="https://zavod-razryad.ru/" target="_blank" rel="noopener noreferrer"><img src="images/razriad.jpg" alt="Разряд"></a></div>
+				<div class="slide"><a href="https://vgtrk.ru" target="_blank" rel="noopener noreferrer"><img src="images/vgtrk.jpg" alt="ВГТРК"></a></div>
+				<div class="slide"><a href="https://zo-kavkaz.ru/" target="_blank" rel="noopener noreferrer"><img src="images/zaria.jpg" alt="Заря"></a></div>
+			</div>
+		</div>
+	</div>
+</section>		<section class="copp-intro">
+  <div class="container">
+    <div class="copp-intro__header">
+      <h2 class="copp-intro__title">Знакомство с ЦОПП РСО-Алания</h2>
+      <p class="copp-intro__description">
+        Центр опережающей профессиональной подготовки РСО-Алания помогает школьникам определиться с будущей профессией, а студентам, работникам и работодателям — освоить новые компетенции.
+      </p>
+    </div>
+
+    <div class="copp-services">
+      <div class="service-card">
+        <!-- <div class="service-icon">
+          <img src="icons/education.svg" alt="Образование">
+        </div> -->
+        <h3 class="service-title">Дополнительное профессиональное образование</h3>
+        <p class="service-description">
+          Курсы для всех возрастов, соответствующие требованиям рынка труда. Найдите подходящую программу в нашем каталоге.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <!-- <div class="service-icon">
+          <img src="icons/employer.svg" alt="Работодатели">
+        </div> -->
+        <h3 class="service-title">Обучение по запросу работодателей</h3>
+        <p class="service-description">
+          Разработка программ для подготовки кадров под требования вашего бизнеса.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <!-- <div class="service-icon">
+          <img src="icons/job.svg" alt="Рынок труда">
+        </div> -->
+        <h3 class="service-title">Посредник на рынке труда</h3>
+        <p class="service-description">
+          Помощь в поиске работы и сотрудников. Размещайте вакансии или ищите предложения на нашем портале.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <!-- <div class="service-icon">
+          <img src="icons/career.svg" alt="Карьера">
+        </div> -->
+        <h3 class="service-title">Профессиональное ориентирование</h3>
+        <p class="service-description">
+          Постройте свою карьерную траекторию, познакомьтесь с профессиями будущего и попробуйте себя в деле.
+        </p>
+      </div>
+    </div>
+
+    <div class="copp-capabilities">
+      <h3 class="capabilities-title">Наши возможности</h3>
+      <p class="capabilities-description">
+        ЦОПП РСО-Алания — это оператор региональных ресурсов для профессиональной ориентации и обучения граждан. Центр предлагает образовательные ресурсы и услуги и работает с различными группами населения как на платной, так и на бесплатной основе.
+      </p>
+    </div>
+  </div>
+</section>		<div class="container">
+    <section class="analytics-block">
+        <div class="header">
+            <h1>Краткий обзор ключевых аналитических данных</h1>
+            <p>Ознакомьтесь с кратким обзором ключевых аналитических данных для получения всестороннего обзора.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="stat-number">25</div>
+                <div class="stat-label">Количество курсов</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="icon">
+                    <i class="fas fa-medal"></i>
+                </div>
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Вакансий</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="stat-number">100000+</div>
+                <div class="stat-label">Зарегистрированных пользователей</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-number">25000+</div>
+                <div class="stat-label">Количество обученных</div>
+            </div>
+        </div>
+    </section>
+</div>		<!-- <div class="content">
+	<h1>Центр Опережающей Профессиональной Подготовки</h1>
+	<p>Северо Осетиниский центр развития профессионального образования и карьеры</p>
+	<a href="#" class="btn">Узнать больше о наших программах</a>
+</div> -->
+
+<footer>
+	<div class="footer-wave"></div>
+	<div class="footer-container">
+		<div class="footer-column">
+			<a href="#" class="footer-logo">ЦОПП<span>15</span></a>
+			<p style="color: #aaa; margin-top: 15px; line-height: 1.6;">
+				Центр опережающей профессиональной подготовки РСО-Алания - современная образовательная площадка для развития профессиональных компетенций.
+			</p>
+			<div class="footer-social">
+				<a href="#" class="social-link"><img class="fab fa-vk" src="images/iconsteleg.png"></a>
+				<a href="#" class="social-link"><img class="fab fa-telegram" src="images/iconsvk.png"></a>
+				<!-- <a href="#" class="social-link"><img class="fab fa-youtube" src="images/"></a> -->
+				<!-- <a href="#" class="social-link"><i class="fab fa-odnoklassniki"></i></a> -->
+			</div>
+		</div>
+
+		<div class="footer-column">
+			<h3>О центре</h3>
+			<ul class="footer-links">
+				<li><a href="team.html">Команда</a></li>
+				<li><a href="information.html">О центре</a></li>
+				<li><a href="#">История центра</a></li>
+				<li><a href="#">Документы</a></li>
+				<li><a href="vacansi.html">Вакансии</a></li>
+			</ul>
+		</div>
+
+		<div class="footer-column">
+			<h3>События</h3>
+			<ul class="footer-links">
+				<li><a href="news.html">Новости</a></li>
+				<li><a href="сalendar.html">Календарь</a></li>
+				<li><a href="#">ЦОПП в СМИ</a></li>
+				<li><a href="#">Истории успеха</a></li>
+				<li><a href="#">Мероприятия</a></li>
+			</ul>
+		</div>
+
+		<div class="footer-column">
+			<h3>Связаться с нами</h3>
+			<div class="contact-info">
+				<div class="contact-item">
+					<div class="contact-icon"><i class="fas fa-envelope"></i></div>
+					<div class="contact-text">
+						<a href="mailto:tsopp78@cbr.gov.spb.ru">copp15@mail.ru</a>
+					</div>
+				</div>
+				<div class="contact-item">
+					<div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+					<div class="contact-text">
+						<a href="tel:+78126445944">+7 (8672) 51-12-38</a>
+					</div>
+				</div>
+				<div class="contact-item">
+					<div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+					<div class="contact-text">
+						г. Владикавказ, ул. Галковского, дом 221
+					</div>
+				</div>
+			</div>
+			<ul class="footer-links" style="margin-top: 20px;">
+				<li><a href="contacts.html">Контакты</a></li>
+				<li><a href="#">Часто задаваемые вопросы</a></li>
+				<li><a href="#">Обратная связь</a></li>
+				<li><a href="#">Записаться на консультацию</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="footer-bottom">
+		<p>&copy; 2025 Центр опережающей профессиональной подготовки РСО-Алания (ЦОПП15)</p>
+		<p>Все права защищены. Информация на сайте носит ознакомительный характер.</p>
+	</div>
+</footer>		
+	</main>
+	<div class="popup _overlay"></div>
+		 <script src="main.min.js"></script>
+</body>
+</html>

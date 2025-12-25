@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Разработка программного обеспечения - Подробная информация | ЦОПП РСО-Алания</title>
+    <meta name="description" content="Профессиональная переподготовка по разработке программного обеспечения. 640 академических часов, очно-заочная форма обучения.">
+    <meta name="keywords" content="программирование, разработка ПО, IT курсы, профессиональная переподготовка, Владикавказ">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="courses-data.js"></script>
+    <script src="auth-manager.js"></script>
+    <script>
+        // Load EmailJS with error handling
+        // INSTRUCTIONS FOR EMAILJS SETUP:
+        // 1. Go to https://emailjs.com and create account
+        // 2. Create a service (Gmail, Outlook, etc.)
+        // 3. Create an email template
+        // 4. Replace YOUR_PUBLIC_KEY, YOUR_SERVICE_ID, YOUR_TEMPLATE_ID below
+        // 5. If EmailJS fails, mailto fallback will be used automatically
+        
+        (function() {
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+            script.onload = function() {
+                console.log('EmailJS loaded successfully');
+            };
+            script.onerror = function() {
+                console.log('Failed to load EmailJS, will use mailto fallback');
+            };
+            document.head.appendChild(script);
+        })();
+    </script>
+</head>
+<body>
+    <!-- Breadcrumbs -->
+    <div class="breadcrumbs">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb-list">
+                    <li><a href="index.html" class="breadcrumb-link">Главная</a></li>
+                    <li><i class="fas fa-chevron-right breadcrumb-separator"></i></li>
+                    <li><a href="courses.html" class="breadcrumb-link">Каталог курсов</a></li>
+                    <li><i class="fas fa-chevron-right breadcrumb-separator"></i></li>
+                    <li><a href="courses.html" class="breadcrumb-link">IT-технологии</a></li>
+                    <li><i class="fas fa-chevron-right breadcrumb-separator"></i></li>
+                    <li class="breadcrumb-current">Разработка программного обеспечения</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="course-detail">
+                <!-- Course Information -->
+                <div class="course-info">
+                    <div class="course-header">
+                        
+                        <div class="course-meta">
+                            <div class="course-meta-item">
+                                <i class="far fa-clock"></i>
+                                <span>640 ак. часов</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-user-graduate"></i>
+                                <span>Профессиональная переподготовка</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>Очно-заочная форма</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>6 месяцев</span>
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-chart-line"></i>
+                                <span id="course-demand">Высокая востребованность</span>
+                            </div>
+                        </div>
+                        <div class="course-tags">
+                            <span class="course-tag tag-highlight">Востребованная профессия</span>
+                        </div>
+                    </div>
+
+                    <div class="course-content">
+                        <section class="course-section">
+                            <h2 class="section-title">
+                                <i class="fas fa-info-circle"></i>
+                                О специальности
+                            </h2>
+                            <div class="course-description">
+                                <p>
+                                    Программа профессиональной переподготовки "Разработка программного обеспечения" предназначена 
+                                    для получения компетенций, необходимых для выполнения нового вида профессиональной деятельности 
+                                    в сфере IT. Вы освоите современные языки программирования, фреймворки и инструменты разработки, 
+                                    научитесь создавать и поддерживать программные продукты.
+                                </p>
+                            </div>
+                        </section>
+                        
+                        <section class="course-section">
+                            <h2 class="section-title">
+                                <i class="fas fa-star"></i>
+                                Преимущества курса
+                            </h2>
+                            <div class="features-grid">
+                                <!-- <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Практическое обучение</h4>
+                                <p>80% времени - практика на реальных проектах</p>
+                            </div>
+                                </div> -->
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-briefcase"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h4>Трудоустройство</h4>
+                                        <p>Помощь в поиске работы после завершения курса</p>
+                                    </div>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-certificate"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h4>Диплом</h4>
+                                        <p>Диплом о профессиональной переподготовке</p>
+                                    </div>
+                                </div>
+                                <div class="feature-card">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="feature-content">
+                                        <h4>Малые группы</h4>
+                                        <p>Обучение в группах до 15 человек</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="course-section" id="program-section">
+                            <h2 class="section-title">
+                                <i class="fas fa-list-alt"></i>
+                                Программа обучения
+                            </h2>
+                            <ul class="program-list" id="program-list">
+                                <!-- Программа будет загружена динамически -->
+                            </ul>
+                        </section>
+
+                        <section class="course-section" id="requirements-section">
+                            <h2 class="section-title">
+                                <i class="fas fa-clipboard-check"></i>
+                                Требования к поступающим
+                            </h2>
+                            <div class="requirements-content" id="requirements-content">
+                                <!-- Требования будут загружены динамически -->
+                            </div>
+                        </section>
+
+                        <section class="course-section" id="skills-section">
+                            <h2 class="section-title">
+                                <i class="fas fa-tools"></i>
+                                Получаемые навыки
+                            </h2>
+                            <ul class="skills-list" id="skills-list">
+                                <!-- Навыки будут загружены динамически -->
+                            </ul>
+                        </section>
+
+                        <section class="course-section" id="career-section">
+                            <h2 class="section-title">
+                                <i class="fas fa-briefcase"></i>
+                                Описание
+                            </h2>
+                            <div class="career-content" id="career-content">
+                                <!-- Карьерные перспективы будут загружены динамически -->
+                            </div>
+                        </section>
+
+                        <!-- <section class="course-section">
+                            <h2 class="section-title">
+                                <i class="fas fa-list-alt"></i>
+                                Программа обучения
+                            </h2>
+                            <div class="program-tabs">
+                                <div class="tab-buttons">
+                                    <button class="tab-btn active" data-tab="module1">Модуль 1</button>
+                                    <button class="tab-btn" data-tab="module2">Модуль 2</button>
+                                    <button class="tab-btn" data-tab="module3">Модуль 3</button>
+                                    <button class="tab-btn" data-tab="module4">Модуль 4</button>
+                    </div>
+                                <div class="tab-content">
+                                    <div class="tab-panel active" id="module1">
+                                        <h4>Основы программирования</h4>
+                                        <ul class="program-list">
+                                            <li>Алгоритмы и структуры данных</li>
+                                            <li>Основы объектно-ориентированного программирования</li>
+                                            <li>Работа с базами данных</li>
+                                            <li>Системы контроля версий</li>
+                                        </ul>
+                </div>
+                                    <div class="tab-panel" id="module2">
+                                        <h4>Веб-разработка</h4>
+                                        <ul class="program-list">
+                                            <li>HTML5 и CSS3</li>
+                                            <li>JavaScript и современные фреймворки</li>
+                                            <li>Backend разработка</li>
+                                            <li>API и микросервисы</li>
+                                        </ul>
+            </div>
+                                    <div class="tab-panel" id="module3">
+                                        <h4>Мобильная разработка</h4>
+                                        <ul class="program-list">
+                                            <li>Разработка под Android</li>
+                                            <li>Разработка под iOS</li>
+                                            <li>Кроссплатформенные решения</li>
+                                            <li>UI/UX дизайн</li>
+                                        </ul>
+                                </div>
+                                    <div class="tab-panel" id="module4">
+                                        <h4>Проектная работа</h4>
+                                        <ul class="program-list">
+                                            <li>Разработка собственного проекта</li>
+                                            <li>Командная работа</li>
+                                            <li>Тестирование и отладка</li>
+                                            <li>Деплой и поддержка</li>
+                                        </ul>
+                            </div>
+                                </div>
+                            </div>
+                        </section> -->
+
+                        <section class="course-section">
+                            <h2 class="section-title">
+                                <i class="fas fa-question-circle"></i>
+                                Часто задаваемые вопросы
+                            </h2>
+                            <div class="faq-list">
+                                <div class="faq-item">
+                                    <div class="faq-question">
+                                        <span>Нужны ли предварительные знания для этого курса?</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                    <div class="faq-answer">
+                                        <p>Курс предназначен для начинающих, поэтому предварительные знания не требуются. 
+                                        Обучение начинается с основ, постепенно переходя к более сложным темам.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="faq-item">
+                                    <div class="faq-question">
+                                        <span>Сколько времени занимает обучение?</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                    <div class="faq-answer">
+                                        <p>Программы рассчитаны на 1-6 месяцев. 
+                                        Вы можете учиться в удобном для себя темпе, так как материалы доступны 24/7.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="faq-item">
+                                    <div class="faq-question">
+                                        <span>Какой документ я получу после окончания курса?</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                    <div class="faq-answer">
+                                        <p>После успешного завершения программы вы получите диплом о профессиональной переподготовке 
+                                        установленного образца, который дает право на ведение профессиональной деятельности в сфере которой вы обучились.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- Course Sidebar -->
+                <aside class="course-sidebar">
+                    <div class="sidebar-card">
+                        <div class="price-section">
+                            <div class="price-current">Беплатно</div>
+                        </div>
+                        
+                        <div class="course-details">
+                            <div class="detail-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <strong>Начало обучения</strong>
+                                    <span>Бессрочно</span>
+                                </div>
+                            </div>
+                            <!-- <div class="detail-item">
+                                <i class="fas fa-users"></i>
+                                <div>
+                                    <strong>Мест осталось</strong>
+                                    <span>8 из 15</span>
+                                </div>
+                            </div> -->
+                            <div class="detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <strong>Формат</strong>
+                                    <span>Очно</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="enrollment-section">
+                            <button class="btn btn-primary btn-enroll" id="enrollBtn">
+                                <i class="fas fa-user-plus"></i>
+                                Записаться на курс
+                            </button>
+                            
+                            <div class="enrollment-benefits">
+                                <h4>Что включено:</h4>
+                                <ul>
+                                    <li><i class="fas fa-check"></i> Полный доступ к материалам</li>
+                                    <!-- <li><i class="fas fa-check"></i> Практические занятия</li> -->
+                                    <li><i class="fas fa-check"></i> Консультации преподавателей</li>
+                                    <li><i class="fas fa-check"></i> Доступ к онлайн-платформе</li>
+                                    <li><i class="fas fa-check"></i> Сертификат и диплом</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>О центре</h3>
+                    <p>Мы предоставляем качественное профессиональное обучение и переподготовку по востребованным специальностям.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Категории курсов</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Строительные специальности</a></li>
+                        <li><a href="#">Транспорт и логистика</a></li>
+                        <li><a href="#">Промышленные профессии</a></li>
+                        <li><a href="#">IT и цифровые технологии</a></li>
+                        <li><a href="#">Безопасность и охрана труда</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Полезные ссылки</h3>
+                    <ul class="footer-links">
+                        <li><a href="information.html">О центре</a></li>
+                        <li><a href="news.html">Новости</a></li>
+                        <li><a href="#">Лицензии и сертификаты</a></li>
+                        <li><a href="vacansi.html">Вакансии</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone"></i> +7 (8672) 33-33-33</li>
+                        <li><i class="fas fa-envelope"></i> info@copp-rso.ru</li>
+                        <li><i class="fas fa-map-marker-alt"></i> г. Владикавказ, ул. Промышленная, 15</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 ЦОПП РСО-Алания. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enrollment Modal -->
+    <div class="modal" id="enrollmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-user-plus"></i>
+                    Запись на курс
+                </h2>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                
+                
+                <form class="enrollment-form" id="enrollmentForm">
+                    <div class="form-group">
+                        <label for="fullName" class="form-label">
+                            <i class="fas fa-user"></i>
+                            ФИО *
+                        </label>
+                        <input type="text" id="fullName" class="form-input" placeholder="Введите ваше полное имя" autocomplete="name" required>
+                        <div class="form-error" id="fullNameError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" class="form-label">
+                            <i class="fas fa-phone"></i>
+                            Телефон *
+                        </label>
+                        <input type="tel" id="phone" class="form-input" placeholder="+7 (900) 123-45-67" autocomplete="tel" required>
+                        <div class="form-error" id="phoneError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="education" class="form-label">
+                            <i class="fas fa-graduation-cap"></i>
+                            Образование
+                        </label>
+                        <select id="education" class="form-select" autocomplete="education-level">
+                            <option value="">Выберите уровень образования</option>
+                            <option value="Среднее общее">Среднее общее</option>
+                            <option value="Среднее профессиональное">Среднее профессиональное</option>
+                            <option value="Высшее">Высшее</option>
+                            <option value="Неоконченное высшее">Неоконченное высшее</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experience" class="form-label">
+                            <i class="fas fa-briefcase"></i>
+                            Опыт работы в IT
+                        </label>
+                        <select id="experience" class="form-select" autocomplete="off">
+                            <option value="">Выберите опыт</option>
+                            <option value="Нет опыта">Нет опыта</option>
+                            <option value="До 1 года">До 1 года</option>
+                            <option value="1-3 года">1-3 года</option>
+                            <option value="Более 3 лет">Более 3 лет</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelEnrollment">Отмена</button>
+                <button type="submit" class="btn btn-primary" id="submitEnrollment" form="enrollmentForm">
+                    <i class="fas fa-paper-plane"></i>
+                    Отправить заявку
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="success-title">Заявка отправлена!</h2>
+            <p class="success-text">
+                Спасибо за интерес к нашему курсу. Мы свяжемся с вами в течение 24 часов 
+                для уточнения деталей и ответа на ваши вопросы.
+            </p>
+            <div class="success-details">
+                <p><strong>Что дальше?</strong></p>
+                <ul>
+                    <li>Наш менеджер свяжется с вами по указанному телефону</li>
+                    <li>Вы получите подробную информацию о курсе</li>
+                    <li>Мы поможем оформить документы для зачисления</li>
+                </ul>
+            </div>
+            <div class="success-actions">
+                <button class="btn btn-secondary" id="copyDataBtn">
+                    <i class="fas fa-copy"></i>
+                    Скопировать данные заявки
+                </button>
+                <button class="btn btn-primary" id="closeSuccessModal">Понятно</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <script>
+        // Initialize EmailJS with error handling
+        function initializeEmailJS() {
+            try {
+                if (typeof emailjs !== 'undefined') {
+                    emailjs.init("YOUR_PUBLIC_KEY"); // Замените на ваш публичный ключ EmailJS
+                    console.log('EmailJS initialized successfully');
+                    return true;
+                } else {
+                    console.log('EmailJS not loaded, will use mailto fallback');
+                    return false;
+                }
+            } catch (error) {
+                console.log('EmailJS initialization failed:', error);
+                return false;
+            }
+        }
+
+        // Try to initialize EmailJS when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            // Wait a bit for EmailJS to load
+            setTimeout(initializeEmailJS, 1000);
+        });
+
+        // DOM Elements
+        const enrollBtn = document.getElementById('enrollBtn');
+        const enrollmentModal = document.getElementById('enrollmentModal');
+        const successModal = document.getElementById('successModal');
+        const closeModal = document.getElementById('closeModal');
+        const cancelEnrollment = document.getElementById('cancelEnrollment');
+        const closeSuccessModal = document.getElementById('closeSuccessModal');
+        const enrollmentForm = document.getElementById('enrollmentForm');
+        const submitEnrollment = document.getElementById('submitEnrollment');
+        const toast = document.getElementById('toast');
+
+        // Tab functionality
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetTab = button.getAttribute('data-tab');
+                
+                // Remove active class from all buttons and panels
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabPanels.forEach(panel => panel.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding panel
+                button.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+
+        // FAQ functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all FAQ items
+                faqItems.forEach(faqItem => {
+                    faqItem.classList.remove('active');
+                });
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Modal functionality
+        enrollBtn.addEventListener('click', () => {
+            enrollmentModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeModal.addEventListener('click', closeEnrollmentModal);
+        cancelEnrollment.addEventListener('click', closeEnrollmentModal);
+
+        function closeEnrollmentModal() {
+            enrollmentModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        closeSuccessModal.addEventListener('click', () => {
+            successModal.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        // Copy data button functionality
+        const copyDataBtn = document.getElementById('copyDataBtn');
+        let lastFormData = null; // Store form data for copying
+
+        copyDataBtn.addEventListener('click', async () => {
+            if (lastFormData) {
+                const emailBody = `Новая заявка на курс "${lastFormData.courseName}"
+
+ДАННЫЕ ЗАЯВИТЕЛЯ:
+- ФИО: ${lastFormData.fullName}
+- Телефон: ${lastFormData.phone}
+- Образование: ${lastFormData.education || 'Не указано'}
+- Опыт в IT: ${lastFormData.experience || 'Не указано'}
+
+ДЕТАЛИ КУРСА:
+- Название: ${lastFormData.courseName}
+- Длительность: ${lastFormData.courseDuration}
+- Часы: ${lastFormData.courseHours}
+- Стоимость: ${lastFormData.coursePrice}
+
+Время подачи заявки: ${lastFormData.timestamp}
+
+---
+                Это письмо отправлено автоматически с сайта ЦОПП РСО-Алания`;
+
+                try {
+                    await navigator.clipboard.writeText(emailBody);
+                    showToast('Данные заявки скопированы в буфер обмена!', 'success');
+                } catch (error) {
+                    showToast('Не удалось скопировать данные. Попробуйте еще раз.', 'error');
+                }
+            }
+        });
+
+        // Close modal on backdrop click
+        enrollmentModal.addEventListener('click', (e) => {
+            if (e.target === enrollmentModal) {
+                closeEnrollmentModal();
+            }
+        });
+
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                successModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Form validation
+        function validateForm() {
+            let isValid = true;
+            
+            // Clear previous errors
+            document.querySelectorAll('.form-error').forEach(error => {
+                error.textContent = '';
+            });
+            
+            // Validate full name
+            const fullName = document.getElementById('fullName').value.trim();
+            if (!fullName) {
+                document.getElementById('fullNameError').textContent = 'Введите ваше полное имя';
+                isValid = false;
+            } else if (fullName.length < 2) {
+                document.getElementById('fullNameError').textContent = 'ФИО должно содержать минимум 2 символа';
+                isValid = false;
+            }
+            
+            // Validate phone
+            const phone = document.getElementById('phone').value.trim();
+            const phoneRegex = /^[\+]?[0-9\s\-\(\)]{10,}$/;
+            if (!phone) {
+                document.getElementById('phoneError').textContent = 'Введите номер телефона';
+                isValid = false;
+            } else if (!phoneRegex.test(phone)) {
+                document.getElementById('phoneError').textContent = 'Введите корректный номер телефона';
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // Form submission
+        enrollmentForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (validateForm()) {
+                // Show loading state
+                submitEnrollment.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
+                submitEnrollment.disabled = true;
+                
+                try {
+                    // Prepare email data
+                    const formData = {
+                        fullName: document.getElementById('fullName').value.trim(),
+                        phone: document.getElementById('phone').value.trim(),
+                        education: document.getElementById('education').value || 'Не указано',
+                        experience: document.getElementById('experience').value || 'Не указано',
+                        courseName: 'Разработка программного обеспечения',
+                        courseDuration: '6 месяцев',
+                        courseHours: '640 часов',
+                        coursePrice: '34 900 ₽',
+                        timestamp: new Date().toLocaleString('ru-RU')
+                    };
+
+                    // Try Django backend API first
+                    try {
+                        const serverResponse = await fetch('http://localhost:8000/send-email/', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(formData)
+                        });
+
+                        const result = await serverResponse.json();
+                        if (result.success) {
+                            console.log('Email sent via Django backend:', result);
+                            showToast('Заявка успешно отправлена! Мы свяжемся с вами в течение 24 часов.', 'success');
+                            
+                            // Show success modal
+                            closeEnrollmentModal();
+                            successModal.classList.add('active');
+                            
+                            // Reset form
+                            enrollmentForm.reset();
+                            submitEnrollment.innerHTML = '<i class="fas fa-paper-plane"></i> Отправить заявку';
+                            submitEnrollment.disabled = false;
+                            
+                            return;
+                        } else {
+                            throw new Error(result.message || 'Server error');
+                        }
+                    } catch (serverError) {
+                        console.log('Django backend failed:', serverError);
+                        throw serverError;
+                    }
+                    
+                } catch (error) {
+                    console.log('Using mailto fallback:', error);
+                    
+                    // Try FormSubmit as reliable email service (no API key needed)
+                    try {
+                        const emailBody = `Новая заявка на курс "${formData.courseName}"
+
+ДАННЫЕ ЗАЯВИТЕЛЯ:
+- ФИО: ${formData.fullName}
+- Телефон: ${formData.phone}
+- Образование: ${formData.education || 'Не указано'}
+- Опыт в IT: ${formData.experience || 'Не указано'}
+
+ДЕТАЛИ КУРСА:
+- Название: ${formData.courseName}
+- Длительность: ${formData.courseDuration}
+- Часы: ${formData.courseHours}
+- Стоимость: ${formData.coursePrice}
+
+Время подачи заявки: ${formData.timestamp}
+
+---
+                        Это письмо отправлено автоматически с сайта ЦОПП РСО-Алания`;
+
+                        // Create form data for FormSubmit
+                        const formDataForSubmit = new FormData();
+                        formDataForSubmit.append('name', formData.fullName);
+                        formDataForSubmit.append('phone', formData.phone);
+                        formDataForSubmit.append('education', formData.education || 'Не указано');
+                        formDataForSubmit.append('experience', formData.experience || 'Не указано');
+                        formDataForSubmit.append('course', formData.courseName);
+                        formDataForSubmit.append('message', emailBody);
+                        formDataForSubmit.append('_subject', `Заявка на курс "${formData.courseName}" от ${formData.fullName}`);
+                        formDataForSubmit.append('_replyto', formData.phone);
+                        formDataForSubmit.append('_captcha', 'false');
+
+                        const formSubmitResponse = await fetch('https://formsubmit.co/jekfomai03@gmail.com', {
+                            method: 'POST',
+                            body: formDataForSubmit
+                        });
+                        
+                        if (formSubmitResponse.ok) {
+                            console.log('Email sent via FormSubmit');
+                            showToast('Заявка успешно отправлена! Мы свяжемся с вами в течение 24 часов.', 'success');
+                            
+                            // Show success modal
+                            closeEnrollmentModal();
+                            successModal.classList.add('active');
+                            
+                            // Reset form
+                            enrollmentForm.reset();
+                            submitEnrollment.innerHTML = '<i class="fas fa-paper-plane"></i> Отправить заявку';
+                            submitEnrollment.disabled = false;
+                            
+                            return;
+                        } else {
+                            // Try alternative method with hidden form
+                            const hiddenForm = document.createElement('form');
+                            hiddenForm.method = 'POST';
+                            hiddenForm.action = 'https://formsubmit.co/jekfomai03@gmail.com';
+                            hiddenForm.target = '_blank';
+                            hiddenForm.style.display = 'none';
+                            
+                            // Add form fields
+                            const fields = {
+                                name: formData.fullName,
+                                phone: formData.phone,
+                                education: formData.education || 'Не указано',
+                                experience: formData.experience || 'Не указано',
+                                course: formData.courseName,
+                                message: emailBody,
+                                _subject: `Заявка на курс "${formData.courseName}" от ${formData.fullName}`,
+                                _replyto: formData.phone,
+                                _captcha: 'false'
+                            };
+                            
+                            Object.keys(fields).forEach(key => {
+                                const input = document.createElement('input');
+                                input.type = 'hidden';
+                                input.name = key;
+                                input.value = fields[key];
+                                hiddenForm.appendChild(input);
+                            });
+                            
+                            document.body.appendChild(hiddenForm);
+                            hiddenForm.submit();
+                            document.body.removeChild(hiddenForm);
+                            
+                            console.log('Email sent via hidden form');
+                            showToast('Заявка отправлена через альтернативный метод! Проверьте почту.', 'success');
+
+                // Show success modal
+                            closeEnrollmentModal();
+                            successModal.classList.add('active');
+
+                            // Reset form
+                            enrollmentForm.reset();
+                            submitEnrollment.innerHTML = '<i class="fas fa-paper-plane"></i> Отправить заявку';
+                            submitEnrollment.disabled = false;
+                            
+                            return;
+                        }
+                    } catch (formSubmitError) {
+                        console.log('FormSubmit failed:', formSubmitError);
+                    }
+                    
+                    // Try EmailJS as second option
+                    try {
+                        if (typeof emailjs !== 'undefined' && emailjs.send) {
+                            const result = await emailjs.send(
+                                'service_gmail', // Используем стандартный сервис Gmail
+                                'template_course_enrollment', // Стандартный шаблон
+                                {
+                                    to_email: 'jekfomai03@gmail.com',
+                                    from_name: formData.fullName,
+                                    phone: formData.phone,
+                                    education: formData.education || 'Не указано',
+                                    experience: formData.experience || 'Не указано',
+                                    course_name: formData.courseName,
+                                    course_duration: formData.courseDuration,
+                                    course_hours: formData.courseHours,
+                                    course_price: formData.coursePrice,
+                                    message: emailBody,
+                                    reply_to: formData.phone
+                                }
+                                );
+                            
+                            console.log('Email sent via EmailJS:', result);
+                            showToast('Заявка успешно отправлена! Мы свяжемся с вами в течение 24 часов.', 'success');
+
+                // Show success modal
+                            closeEnrollmentModal();
+                            successModal.classList.add('active');
+
+                            // Reset form
+                            enrollmentForm.reset();
+                            submitEnrollment.innerHTML = '<i class="fas fa-paper-plane"></i> Отправить заявку';
+                            submitEnrollment.disabled = false;
+                            
+                            return;
+                        }
+                    } catch (emailjsError) {
+                        console.log('EmailJS failed:', emailjsError);
+                    }
+                    
+                    // Final fallback to mailto
+                    const formData = {
+                        fullName: document.getElementById('fullName').value.trim(),
+                        phone: document.getElementById('phone').value.trim(),
+                        education: document.getElementById('education').value || 'Не указано',
+                        experience: document.getElementById('experience').value || 'Не указано',
+                        courseName: 'Разработка программного обеспечения',
+                        courseDuration: '6 месяцев',
+                        courseHours: '640 часов',
+                        coursePrice: '34 900 ₽',
+                        timestamp: new Date().toLocaleString('ru-RU')
+                    };
+
+                    const emailSubject = `Заявка на курс "${formData.courseName}" от ${formData.fullName}`;
+                    const emailBody = `Новая заявка на курс "${formData.courseName}"
+
+ДАННЫЕ ЗАЯВИТЕЛЯ:
+- ФИО: ${formData.fullName}
+- Телефон: ${formData.phone}
+- Образование: ${formData.education || 'Не указано'}
+- Опыт в IT: ${formData.experience || 'Не указано'}
+
+ДЕТАЛИ КУРСА:
+- Название: ${formData.courseName}
+- Длительность: ${formData.courseDuration}
+- Часы: ${formData.courseHours}
+- Стоимость: ${formData.coursePrice}
+
+Время подачи заявки: ${formData.timestamp}
+
+---
+                    Это письмо отправлено автоматически с сайта ЦОПП РСО-Алания`;
+
+                    // Create mailto link
+                    const mailtoLink = `mailto:jekfomai03@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+                    
+                    // Open email client
+                    window.open(mailtoLink, '_blank');
+                    
+                    // Copy to clipboard as backup
+                    try {
+                        await navigator.clipboard.writeText(emailBody);
+                        showToast('Открыт почтовый клиент. Данные заявки также скопированы в буфер обмена.', 'info');
+                    } catch (clipboardError) {
+                        showToast('Открыт почтовый клиент для отправки заявки. Если клиент не открылся, скопируйте данные и отправьте на jekfomai03@gmail.com', 'info');
+                    }
+                }
+                
+                // Store form data for copying
+                lastFormData = {
+                    fullName: document.getElementById('fullName').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    education: document.getElementById('education').value || 'Не указано',
+                    experience: document.getElementById('experience').value || 'Не указано',
+                    courseName: 'Разработка программного обеспечения',
+                    courseDuration: '6 месяцев',
+                    courseHours: '640 часов',
+                    coursePrice: '34 900 ₽',
+                    timestamp: new Date().toLocaleString('ru-RU')
+                };
+                
+                // Show success
+                closeEnrollmentModal();
+                successModal.classList.add('active');
+                
+                // Reset form
+                enrollmentForm.reset();
+                submitEnrollment.innerHTML = '<i class="fas fa-paper-plane"></i> Отправить заявку';
+                submitEnrollment.disabled = false;
+                
+                showToast('Заявка подготовлена! Мы свяжемся с вами в течение 24 часов.', 'success');
+            }
+        });
+
+        // Toast notification
+function showToast(message, type = 'info') {
+    const toastIcon = toast.querySelector('.toast-icon');
+    const toastMessage = toast.querySelector('.toast-message');
+    
+            // Set icon based on type
+    switch (type) {
+    case 'success':
+        toastIcon.className = 'toast-icon fas fa-check-circle';
+        break;
+    case 'error':
+        toastIcon.className = 'toast-icon fas fa-exclamation-circle';
+        break;
+    case 'warning':
+        toastIcon.className = 'toast-icon fas fa-exclamation-triangle';
+        break;
+    default:
+        toastIcon.className = 'toast-icon fas fa-info-circle';
+    }
+    
+    toastMessage.textContent = message;
+    toast.classList.add('show', type);
+    
+    setTimeout(() => {
+        toast.classList.remove('show', type);
+    }, 4000);
+}
+
+        // Phone input formatting
+const phoneInput = document.getElementById('phone');
+phoneInput.addEventListener('input', (e) => {
+    let value = e.target.value.replace(/\D/g, '');
+    if (value.startsWith('7')) {
+        value = '+' + value;
+    } else if (value.startsWith('8')) {
+        value = '+7' + value.slice(1);
+    } else if (!value.startsWith('+')) {
+        value = '+7' + value;
+    }
+    
+            // Format: +7 (900) 123-45-67
+    if (value.length > 1) {
+        value = value.replace(/(\+7)(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/, (match, p1, p2, p3, p4, p5) => {
+            let formatted = p1;
+            if (p2) formatted += ' (' + p2;
+            if (p3) formatted += ') ' + p3;
+            if (p4) formatted += '-' + p4;
+            if (p5) formatted += '-' + p5;
+            return formatted;
+        });
+    }
+    
+    e.target.value = value;
+});
+
+        // Smooth scrolling for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+</script>
+
+<style>
+    :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --primary-light: #3b82f6;
+        --secondary: #dc2626;
+        --secondary-dark: #b91c1c;
+        --accent: #f59e0b;
+        --accent-hover: #d97706;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --error: #ef4444;
+        --info: #06b6d4;
+        --gray-50: #f9fafb;
+        --gray-100: #f3f4f6;
+        --gray-200: #e5e7eb;
+        --gray-300: #d1d5db;
+        --gray-400: #9ca3af;
+        --gray-500: #6b7280;
+        --gray-600: #4b5563;
+        --gray-700: #374151;
+        --gray-800: #1f2937;
+        --gray-900: #111827;
+        --white: #ffffff;
+        --black: #000000;
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        --radius-sm: 0.375rem;
+        --radius: 0.5rem;
+        --radius-md: 0.75rem;
+        --radius-lg: 1rem;
+        --radius-xl: 1.5rem;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+        color: var(--gray-800);
+        background-color: var(--gray-50);
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    /* Header */
+    .header {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: var(--white);
+        box-shadow: var(--shadow-lg);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .header-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 0;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .logo img {
+        width: 165px;
+        height: 60px;
+        border-radius: var(--radius);
+        background: var(--white);
+        padding: 0.5rem;
+    }
+
+    .logo-text h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+
+    .logo-text p {
+        font-size: 0.875rem;
+        opacity: 0.9;
+    }
+
+    .nav-list {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+    }
+
+    .nav-link {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition);
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius);
+    }
+
+    .nav-link:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: var(--radius);
+        font-weight: 600;
+        font-size: 0.875rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: var(--white);
+        box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+        background: var(--gray-200);
+        color: var(--gray-700);
+    }
+
+    .btn-secondary:hover {
+        background: var(--gray-300);
+    }
+
+    .btn-outline {
+        background: transparent;
+        color: var(--white);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-outline:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Breadcrumbs */
+    .breadcrumbs {
+        background: var(--white);
+        border-bottom: 1px solid var(--gray-200);
+        padding: 1rem 0;
+    }
+
+    .breadcrumb-list {
+        display: flex;
+        align-items: center;
+        list-style: none;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .breadcrumb-link {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .breadcrumb-link:hover {
+        text-decoration: underline;
+    }
+
+    .breadcrumb-separator {
+        color: var(--gray-400);
+        font-size: 0.75rem;
+    }
+
+    .breadcrumb-current {
+        color: var(--gray-600);
+        font-weight: 500;
+    }
+
+    /* Main Content */
+    .main {
+        padding: 2rem 0;
+    }
+
+    .course-detail {
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: 2rem;
+        align-items: start;
+    }
+
+    /* Course Info */
+    .course-info {
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        box-shadow: var(--shadow);
+    }
+
+    .course-header {
+        margin-bottom: 2rem;
+    }
+
+    .course-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+        color: var(--white);
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius-xl);
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+
+    .course-title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--gray-900);
+        margin-bottom: 1rem;
+        line-height: 1.2;
+    }
+
+    .course-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .course-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--gray-600);
+        font-weight: 500;
+    }
+
+    .course-meta-item i {
+        color: var(--primary);
+    }
+
+    .course-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .course-tag {
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius-xl);
+        font-size: 0.875rem;
+        font-weight: 500;
+        background: var(--gray-100);
+        color: var(--gray-700);
+    }
+
+    .tag-highlight {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: var(--white);
+    }
+
+    /* Course Sections */
+    .course-section {
+        margin-bottom: 3rem;
+    }
+
+    .section-title {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: 1.5rem;
+    }
+
+    .section-title i {
+        color: var(--primary);
+    }
+
+    .course-description {
+        font-size: 1.125rem;
+        line-height: 1.7;
+        color: var(--gray-700);
+    }
+
+    /* Features Grid */
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .feature-card {
+        background: var(--gray-50);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        transition: var(--transition);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary);
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        border-radius: var(--radius-lg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+
+    .feature-icon i {
+        font-size: 1.5rem;
+        color: var(--white);
+    }
+
+    .feature-content h4 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--gray-900);
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-content p {
+        color: var(--gray-600);
+        line-height: 1.6;
+    }
+
+    /* Program Tabs */
+    .program-tabs {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+    }
+
+    .tab-buttons {
+        display: flex;
+        background: var(--gray-50);
+        border-bottom: 1px solid var(--gray-200);
+    }
+
+    .tab-btn {
+        flex: 1;
+        padding: 1rem 1.5rem;
+        border: none;
+        background: transparent;
+        font-weight: 600;
+        color: var(--gray-600);
+        cursor: pointer;
+        transition: var(--transition);
+        border-bottom: 3px solid transparent;
+    }
+
+    .tab-btn.active {
+        color: var(--primary);
+        background: var(--white);
+        border-bottom-color: var(--primary);
+    }
+
+    .tab-btn:hover:not(.active) {
+        background: var(--gray-100);
+    }
+
+    .tab-content {
+        padding: 2rem;
+    }
+
+    .tab-panel {
+        display: none;
+    }
+
+    .tab-panel.active {
+        display: block;
+    }
+
+    .tab-panel h4 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--gray-900);
+        margin-bottom: 1rem;
+    }
+
+    .program-list {
+        list-style: none;
+    }
+
+    .program-list li {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--gray-100);
+        color: var(--gray-700);
+        position: relative;
+        padding-left: 1.5rem;
+    }
+
+    .program-list li:last-child {
+        border-bottom: none;
+    }
+
+    .program-list li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: var(--success);
+        font-weight: bold;
+    }
+
+    /* Skills List */
+    .skills-list {
+        list-style: none;
+    }
+
+    .skills-list li {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--gray-100);
+        color: var(--gray-700);
+        position: relative;
+        padding-left: 1.5rem;
+    }
+
+    .skills-list li:last-child {
+        border-bottom: none;
+    }
+
+    .skills-list li::before {
+        content: '🔧';
+        position: absolute;
+        left: 0;
+        color: var(--primary);
+        font-weight: bold;
+    }
+
+    /* Requirements and Career Content */
+    .requirements-content,
+    .career-content {
+        font-size: 1.125rem;
+        line-height: 1.7;
+        color: var(--gray-700);
+        background: var(--gray-50);
+        padding: 1.5rem;
+        border-radius: 0.75rem;
+        border-left: 4px solid var(--primary);
+    }
+
+    /* FAQ */
+    .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .faq-item {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        transition: var(--transition);
+    }
+
+    .faq-item:hover {
+        box-shadow: var(--shadow-md);
+    }
+
+    .faq-question {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.5rem;
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--gray-900);
+        transition: var(--transition);
+    }
+
+    .faq-question:hover {
+        background: var(--gray-50);
+    }
+
+    .faq-question i {
+        color: var(--primary);
+        transition: var(--transition);
+    }
+
+    .faq-item.active .faq-question i {
+        transform: rotate(180deg);
+    }
+
+    .faq-answer {
+        padding: 0 1.5rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: var(--transition);
+    }
+
+    .faq-item.active .faq-answer {
+        padding: 0 1.5rem 1.5rem;
+        max-height: 200px;
+    }
+
+    .faq-answer p {
+        color: var(--gray-600);
+        line-height: 1.6;
+    }
+
+    /* Sidebar */
+    .course-sidebar {
+        position: sticky;
+        top: 100px;
+    }
+
+    .sidebar-card {
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--gray-200);
+    }
+
+    .price-section {
+        text-align: center;
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--gray-200);
+    }
+
+    .price-old {
+        font-size: 1.125rem;
+        color: var(--gray-400);
+        text-decoration: line-through;
+        margin-bottom: 0.5rem;
+    }
+
+    .price-current {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .price-discount {
+        display: inline-block;
+        background: var(--secondary);
+        color: var(--white);
+        padding: 0.25rem 0.75rem;
+        border-radius: var(--radius-xl);
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .course-details {
+        margin-bottom: 2rem;
+    }
+
+    .detail-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--gray-100);
+    }
+
+    .detail-item:last-child {
+        border-bottom: none;
+    }
+
+    .detail-item i {
+        width: 40px;
+        height: 40px;
+        background: var(--gray-100);
+        border-radius: var(--radius);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+    }
+
+    .detail-item div {
+        flex: 1;
+    }
+
+    .detail-item strong {
+        display: block;
+        font-weight: 600;
+        color: var(--gray-900);
+        margin-bottom: 0.25rem;
+    }
+
+    .detail-item span {
+        color: var(--gray-600);
+    }
+
+    .enrollment-section {
+        text-align: center;
+    }
+
+    .btn-enroll {
+        width: 100%;
+        padding: 1rem 2rem;
+        font-size: 1.125rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .enrollment-benefits h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--gray-900);
+        margin-bottom: 1rem;
+    }
+
+    .enrollment-benefits ul {
+        list-style: none;
+        text-align: left;
+    }
+
+    .enrollment-benefits li {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.5rem 0;
+        color: var(--gray-600);
+    }
+
+    .enrollment-benefits li i {
+        color: var(--success);
+        font-size: 0.875rem;
+    }
+
+    /* Modal */
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+    }
+
+    .modal.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .modal-content {
+        background: var(--white);
+        border-radius: var(--radius-xl);
+        max-width: 600px;
+        width: 90%;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: var(--shadow-xl);
+        transform: scale(0.9) translateY(20px);
+        transition: var(--transition);
+    }
+
+    .modal.active .modal-content {
+        transform: scale(1) translateY(0);
+    }
+
+    .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 2rem 2rem 0;
+        border-bottom: 1px solid var(--gray-200);
+        margin-bottom: 2rem;
+    }
+
+    .modal-title {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--gray-900);
+    }
+
+    .modal-title i {
+        color: var(--primary);
+    }
+
+    .modal-close {
+        width: 40px;
+        height: 40px;
+        border: none;
+        background: var(--gray-100);
+        border-radius: var(--radius);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--gray-600);
+        transition: var(--transition);
+    }
+
+    .modal-close:hover {
+        background: var(--gray-200);
+        color: var(--gray-800);
+    }
+
+    .modal-body {
+        padding: 0 2rem;
+    }
+
+    .course-info-modal {
+        background: var(--gray-50);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .course-info-modal h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--gray-900);
+        margin-bottom: 1rem;
+    }
+
+    .course-meta-modal {
+        display: flex;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .course-meta-modal span {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--gray-600);
+        font-weight: 500;
+    }
+
+    .course-meta-modal i {
+        color: var(--primary);
+    }
+
+    /* Form Styles */
+    .enrollment-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        color: var(--gray-900);
+        margin-bottom: 0.5rem;
+    }
+
+    .form-label i {
+        color: var(--primary);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+        padding: 0.75rem 1rem;
+        border: 2px solid var(--gray-200);
+        border-radius: var(--radius);
+        font-size: 1rem;
+        transition: var(--transition);
+        background: var(--white);
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .form-textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .form-error {
+        color: var(--error);
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+        min-height: 1.25rem;
+    }
+
+    .checkbox-group {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .checkbox-label {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        cursor: pointer;
+        font-size: 0.875rem;
+        line-height: 1.5;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+        display: none;
+    }
+
+    .checkbox-mark {
+        width: 20px;
+        height: 20px;
+        border: 2px solid var(--gray-300);
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+        flex-shrink: 0;
+        margin-top: 0.125rem;
+    }
+
+    .checkbox-label input[type="checkbox"]:checked + .checkbox-mark {
+        background: var(--primary);
+        border-color: var(--primary);
+    }
+
+    .checkbox-label input[type="checkbox"]:checked + .checkbox-mark::after {
+        content: '✓';
+        color: var(--white);
+        font-size: 0.75rem;
+        font-weight: bold;
+    }
+
+    .checkbox-text {
+        color: var(--gray-700);
+    }
+
+    .link {
+        color: var(--primary);
+        text-decoration: none;
+    }
+
+    .link:hover {
+        text-decoration: underline;
+    }
+
+    .modal-footer {
+        display: flex;
+        gap: 1rem;
+        padding: 2rem;
+        /*border-top: 1px solid var(--gray-200);*/
+        margin-top: 2rem;
+    }
+
+    .modal-footer .btn {
+        flex: 1;
+    }
+
+    /* Success Modal */
+    .success-modal {
+        text-align: center;
+        max-width: 500px;
+    }
+
+    .success-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+    }
+
+    .success-icon i {
+        font-size: 2.5rem;
+        color: var(--white);
+    }
+
+    .success-title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--gray-900);
+        margin-bottom: 1rem;
+    }
+
+    .success-text {
+        font-size: 1.125rem;
+        color: var(--gray-600);
+        line-height: 1.6;
+        margin-bottom: 2rem;
+    }
+
+    .success-details {
+        background: var(--gray-50);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        text-align: left;
+    }
+
+    .success-details p {
+        font-weight: 600;
+        color: var(--gray-900);
+        margin-bottom: 1rem;
+    }
+
+    .success-details ul {
+        list-style: none;
+    }
+
+    .success-details li {
+        padding: 0.5rem 0;
+        color: var(--gray-600);
+        position: relative;
+        padding-left: 1.5rem;
+    }
+
+    .success-details li::before {
+        content: '→';
+        position: absolute;
+        left: 0;
+        color: var(--primary);
+        font-weight: bold;
+    }
+
+    .success-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin: 2rem;
+    }
+
+    .success-actions .btn {
+        min-width: 200px;
+    }
+
+    /* Toast */
+    .toast {
+        /*position: fixed;*/
+        top: 2rem;
+        right: 2rem;
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-xl);
+        padding: 1rem 1.5rem;
+        z-index: 1100;
+        transform: translateX(400px);
+        transition: var(--transition);
+        border-left: 4px solid var(--info);
+    }
+
+    .toast.show {
+        transform: translateX(0);
+    }
+
+    .toast.success {
+        border-left-color: var(--success);
+    }
+
+    .toast.error {
+        border-left-color: var(--error);
+    }
+
+    .toast.warning {
+        border-left-color: var(--warning);
+    }
+
+    .toast-content {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .toast-icon {
+        font-size: 1.25rem;
+    }
+
+    .toast.success .toast-icon {
+        color: var(--success);
+    }
+
+    .toast.error .toast-icon {
+        color: var(--error);
+    }
+
+    .toast.warning .toast-icon {
+        color: var(--warning);
+    }
+
+    .toast-message {
+        font-weight: 500;
+        color: var(--gray-800);
+    }
+
+    /* Footer */
+    .footer {
+        background: var(--gray-900);
+        color: var(--gray-300);
+        padding: 3rem 0 1rem;
+        margin-top: 4rem;
+    }
+
+    .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .footer-column h3 {
+        color: var(--white);
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+
+    .footer-column p {
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+
+    .footer-links {
+        list-style: none;
+    }
+
+    .footer-links li {
+        margin-bottom: 0.5rem;
+    }
+
+    .footer-links a {
+        color: var(--gray-300);
+        text-decoration: none;
+        transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+        color: var(--white);
+    }
+
+    .footer-links i {
+        width: 20px;
+        color: var(--primary);
+    }
+
+    .footer-bottom {
+        border-top: 1px solid var(--gray-700);
+        padding-top: 2rem;
+        text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .course-detail {
+            grid-template-columns: 1fr;
+        }
+        
+        .course-sidebar {
+            position: static;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .header-container {
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .nav-list {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .course-title {
+            font-size: 2rem;
+        }
+        
+        .course-meta {
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .tab-buttons {
+            flex-direction: column;
+        }
+        
+        .tab-btn {
+            border-bottom: 1px solid var(--gray-200);
+            border-right: none;
+        }
+        
+        .tab-btn.active {
+            border-bottom-color: var(--primary);
+            border-right: none;
+        }
+        
+        .modal-content {
+            width: 95%;
+            margin: 1rem;
+        }
+        
+        .modal-header,
+        .modal-body,
+        .modal-footer {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        
+        .modal-footer {
+            flex-direction: column;
+        }
+        
+        .success-actions {
+            flex-direction: column;
+        }
+        
+        .toast {
+            right: 1rem;
+            left: 1rem;
+            transform: translateY(-100px);
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .container {
+            padding: 0 0.5rem;
+        }
+        
+        .course-info,
+        .sidebar-card {
+            padding: 1rem;
+        }
+        
+        .course-title {
+            font-size: 1.75rem;
+        }
+        
+        .price-current {
+            font-size: 2rem;
+        }
+        
+        .course-meta-modal {
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+    }
+</style>
+
+<script>
+
+        // Функция для получения параметров из URL
+    function getUrlParameter(name) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(name);
+    }
+
+        // Функция для обновления информации о курсе
+    function updateCourseInfo(courseId) {
+        const course = getCourseById(courseId);
+        if (!course) {
+            console.error('Курс не найден');
+            showErrorPage();
+            return;
+        }
+
+            // Обновляем заголовок страницы
+        document.title = `${course.title} - Подробная информация | ЦОПП РСО-Алания`;
+        
+            // Обновляем основной заголовок
+        const courseTitle = document.querySelector('.course-title');
+        if (courseTitle) {
+            courseTitle.textContent = course.title;
+        }
+
+            // Обновляем описание
+        const courseDescription = document.querySelector('.course-description');
+        if (courseDescription) {
+            courseDescription.textContent = course.detailedInfo?.description || course.description;
+        }
+
+            // Обновляем мета-информацию
+        const courseMeta = document.querySelector('.course-meta');
+        if (courseMeta) {
+            courseMeta.innerHTML = `
+                    <div class="course-meta-item">
+                        <i class="fas fa-clock"></i>
+                        <span>${course.hours}</span>
+                    </div>
+                    <div class="course-meta-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>${course.duration}</span>
+                    </div>
+                    <div class="course-meta-item">
+                        <i class="fas fa-users"></i>
+                        <span>${course.type}</span>
+                    </div>
+                    <div class="course-meta-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>${course.demand || 'Высокая востребованность'}</span>
+                    </div>
+            `;
+        }
+
+            // Обновляем цену
+        const priceElement = document.querySelector('.price-current');
+        if (priceElement) {
+            priceElement.textContent = course.price;
+        }
+
+            // Обновляем программу курса
+        const programList = document.querySelector('#program-list');
+        if (programList && course.detailedInfo?.program) {
+            programList.innerHTML = course.detailedInfo.program.map(item => `<li>${item}</li>`).join('');
+        }
+
+            // Обновляем требования
+        const requirementsElement = document.querySelector('#requirements-content');
+        if (requirementsElement && course.detailedInfo?.requirements) {
+            requirementsElement.textContent = course.detailedInfo.requirements;
+        }
+
+            // Обновляем навыки
+        const skillsList = document.querySelector('#skills-list');
+        if (skillsList && course.detailedInfo?.skills) {
+            skillsList.innerHTML = course.detailedInfo.skills.map(skill => `<li>${skill}</li>`).join('');
+        }
+
+            // Обновляем карьерные перспективы
+        const careerElement = document.querySelector('#career-content');
+        if (careerElement && course.detailedInfo?.career) {
+            careerElement.textContent = course.detailedInfo.career;
+        }
+
+            // Обновляем информацию о сертификате
+        const certificateElement = document.querySelector('.certificate-content');
+        if (certificateElement && course.certificate) {
+            certificateElement.textContent = course.certificate;
+        }
+
+            // Обновляем данные в форме заявки
+        const courseNameInput = document.querySelector('input[name="courseName"]');
+        if (courseNameInput) {
+            courseNameInput.value = course.title;
+        }
+
+        const courseDurationInput = document.querySelector('input[name="courseDuration"]');
+        if (courseDurationInput) {
+            courseDurationInput.value = course.duration;
+        }
+
+        const courseHoursInput = document.querySelector('input[name="courseHours"]');
+        if (courseHoursInput) {
+            courseHoursInput.value = course.hours;
+        }
+
+        const coursePriceInput = document.querySelector('input[name="coursePrice"]');
+        if (coursePriceInput) {
+            coursePriceInput.value = course.price;
+        }
+    }
+
+        // Функция для обновления данных курсов (вызывается из courses.html)
+    function updateDetailsData(newCourse) {
+        coursesData.push(newCourse);
+    }
+
+        // Функция для показа страницы ошибки
+    function showErrorPage() {
+        document.title = 'Курс не найден | ЦОПП РСО-Алания';
+        const main = document.querySelector('.main');
+        if (main) {
+            main.innerHTML = `
+                    <div class="container">
+                        <div class="error-page">
+                            <h1>Курс не найден</h1>
+                            <p>Извините, запрашиваемый курс не найден.</p>
+                            <a href="courses.html" class="btn btn-primary">Вернуться к каталогу курсов</a>
+                        </div>
+                    </div>
+            `;
+        }
+    }
+
+        // Инициализация при загрузке страницы
+    document.addEventListener('DOMContentLoaded', function() {
+        const courseId = getUrlParameter('course');
+        if (courseId) {
+            updateCourseInfo(courseId);
+        } else {
+            showErrorPage();
+        }
+    });
+</script>
+</body>
+</html>

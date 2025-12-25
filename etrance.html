@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в систему - COPP15 Россия</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="auth-manager.js"></script>
+</head>
+    <body>
+    <!-- <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div style="background-color: #fff; width: 50px; height: 50px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                        <span style="color: #008552; font-size: 24px; font-weight: bold;">COP</span>
+                    </div>
+                    <h1>COP26 Россия</h1>
+                </div>
+            </div>
+        </div>
+    </header> -->
+
+    <!-- Login Section -->
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h2>Вход в систему</h2>
+                <p>Введите ваши учетные данные для доступа к образовательной платформе</p>
+            </div>
+
+            <div class="login-body">
+                <form class="login-form">
+                    <div class="form-group">
+                        <label for="username">Логин</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="username" name="username" placeholder="Введите ваш логин" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Пароль</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" name="password" placeholder="Введите ваш пароль" required>
+                            <span class="password-toggle" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="remember-forgot">
+                        <div class="remember-me">
+                            <input type="checkbox" id="remember">
+                            <label for="remember">Запомнить меня</label>
+                        </div>
+                        <a href="recovery.html" class="forgot-password">Забыли пароль?</a>
+                    </div>
+                    <a href="#" id="loginAction">
+                        <span  class="btn-login">Войти</span>
+                    </a>
+                </form>
+
+                <div class="divider">или войти с помощью</div>
+
+                <div class="social-login">
+                    <p>Используйте социальные сети для входа</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-link"><img class="fab fa-vk" src="images/iconsteleg.png"></a>
+                        <a href="#" class="social-link"><img class="fab fa-telegram" src="images/iconsvk.png"></a>
+                    </div>
+                </div>
+
+                <div class="register-link">
+                    Нет учетной записи? <a href="registr.html">Зарегистрируйтесь сейчас</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Образовательная платформа</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">О платформе</a></li>
+                        <li><a href="#">Курсы</a></li>
+                        <li><a href="#">Преподаватели</a></li>
+                        <li><a href="#">Документы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Помощь</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Часто задаваемые вопросы</a></li>
+                        <li><a href="#">Техническая поддержка</a></li>
+                        <li><a href="#">Руководство пользователя</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-envelope"></i> support@cop15.ru</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +7 (495) 123-45-67</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Москва, ул. Новый Арбат, 36</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy;  2025 Центр опережающей профессиональной подготовки РСО-Алания (ЦОПП15).Все права защищены.
+            </div>
+        </div>
+    </footer>
+    <style>
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #005a34 0%, #008552 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 15px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Login Section */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            padding: 40px 0;
+        }
+
+        .login-box {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, #003366 0%, #003366 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .login-header h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .login-header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .login-body {
+            padding: 30px;
+        }
+
+        .login-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #008552;
+            font-size: 18px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 20px 14px 50px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #008552;
+            box-shadow: 0 0 0 3px rgba(0, 133, 82, 0.2);
+            outline: none;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .password-toggle:hover {
+            color: #008552;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+
+        .remember-me input {
+            margin-right: 8px;
+            width: auto;
+        }
+
+        .forgot-password {
+            color: #008552;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .forgot-password:hover {
+            color: #005a34;
+            text-decoration: underline;
+        }
+
+        .btn-login {
+            display: block;
+            text-align: center;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #003366 0%, #003366 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 133, 82, 0.4);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 25px 0;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .divider::before {
+            margin-right: 15px;
+        }
+
+        .divider::after {
+            margin-left: 15px;
+        }
+
+        .social-login {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .social-login p {
+            margin-bottom: 15px;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #f5f5f5;
+            color: #555;
+            font-size: 20px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .social-icon.facebook:hover {
+            background-color: #3b5998;
+            color: white;
+        }
+
+        .social-icon.google:hover {
+            background-color: #dd4b39;
+            color: white;
+        }
+
+        .social-icon.microsoft:hover {
+            background-color: #00a1f1;
+            color: white;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 15px;
+        }
+
+        .register-link a {
+            color: #008552;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .register-link a:hover {
+            color: #005a34;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #003366 0%, #003366 100%);
+            color: white;
+            padding: 30px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: #4daa7f;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #fff;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                justify-content: center;
+            }
+            
+            .login-box {
+                max-width: 100%;
+                margin: 0 20px;
+            }
+            
+            .remember-forgot {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-header h2 {
+                font-size: 24px;
+            }
+            
+            .login-body {
+                padding: 20px;
+            }
+            
+            .btn-login {
+                font-size: 16px;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<script>
+        // База URL API
+    const API_BASE_URL = (() => {
+        try {
+            const stored = localStorage.getItem('apiBaseUrl');
+            if (stored && /^https?:\/\//i.test(stored)) return stored;
+        } catch(_) {}
+        const proto = window.location.protocol || 'http:';
+        const host = window.location.hostname || 'localhost';
+        const port = '8000';
+        return `${proto}//${host}:${port}`;
+    })();
+
+        // Показать/скрыть пароль
+    document.getElementById('togglePassword').addEventListener('click', function() {
+        const passwordInput = document.getElementById('password');
+        const icon = this.querySelector('i');
+
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    });
+
+        async function requestOtp(email, password) {
+        const res = await fetch(`${API_BASE_URL}/auth/login/request/`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+        if (!res.ok) {
+            const err = await res.text();
+            throw new Error(err || 'Ошибка запроса OTP');
+        }
+        return res.json();
+    }
+
+        async function verifyOtp(email, code) {
+        const res = await fetch(`${API_BASE_URL}/auth/login/verify/`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, code })
+        });
+        if (!res.ok) {
+            const err = await res.text();
+            throw new Error(err || 'Ошибка подтверждения OTP');
+        }
+        return res.json();
+    }
+
+        async function tryJwtLogin(identifier, password) {
+        // Пытаемся JWT через djoser: сначала username, затем email
+        // Сначала пробуем с username
+        try {
+            const res = await fetch(`${API_BASE_URL}/auth/jwt/create/`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: identifier, password })
+            });
+            if (res.ok) {
+                const data = await res.json();
+                if (data.access && data.refresh) {
+                    localStorage.setItem('authAccessToken', data.access);
+                    localStorage.setItem('authRefreshToken', data.refresh);
+                    // Подтянуть профиль для кэша
+                    try {
+                        const profRes = await fetch(`${API_BASE_URL}/auth/profile/`, {
+                            headers: { 'Authorization': `Bearer ${data.access}` }
+                        });
+                        if (profRes.ok) {
+                            const user = await profRes.json();
+                            localStorage.setItem('authUser', JSON.stringify(user));
+                        }
+                    } catch(_) {}
+                    return true;
+                }
+            }
+        } catch (error) {
+            // Игнорируем ошибки для первой попытки
+        }
+        
+        // Если первая попытка не удалась, пробуем с email
+        try {
+            const res = await fetch(`${API_BASE_URL}/auth/jwt/create/`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: identifier, password })
+            });
+            if (res.ok) {
+                const data = await res.json();
+                if (data.access && data.refresh) {
+                    localStorage.setItem('authAccessToken', data.access);
+                    localStorage.setItem('authRefreshToken', data.refresh);
+                    // Подтянуть профиль для кэша
+                    try {
+                        const profRes = await fetch(`${API_BASE_URL}/auth/profile/`, {
+                            headers: { 'Authorization': `Bearer ${data.access}` }
+                        });
+                        if (profRes.ok) {
+                            const user = await profRes.json();
+                            localStorage.setItem('authUser', JSON.stringify(user));
+                        }
+                    } catch(_) {}
+                    return true;
+                }
+            }
+        } catch (error) {
+            // Игнорируем ошибки для второй попытки
+        }
+        
+        return false;
+    }
+
+        // Обработка клика на "Войти"
+    document.getElementById('loginAction').addEventListener('click', async function(e) {
+        e.preventDefault();
+        const identifier = document.getElementById('username').value; // логин или email
+        const password = document.getElementById('password').value;
+        const btn = document.querySelector('.btn-login');
+        const originalText = btn.textContent;
+        if (!identifier || !password) return;
+
+        try {
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Вход...';
+        btn.disabled = true;
+
+            // Сначала пробуем стандартный JWT-вход
+            const jwtOk = await tryJwtLogin(identifier, password);
+            if (jwtOk) {
+                btn.innerHTML = '<i class="fas fa-check"></i> Успешно!';
+                btn.style.background = 'linear-gradient(135deg, #28a745 0%, #218838 100%)';
+                setTimeout(() => { window.location.href = 'index.html'; }, 600);
+                return;
+            }
+
+            // Если JWT не прошёл — переходим на OTP-поток (email + OTP)
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Запрос кода...';
+            await requestOtp(identifier, password);
+            const code = window.prompt('Введите 6-значный код из email:');
+            if (!code) throw new Error('Код не введён');
+
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Подтверждение...';
+            const data = await verifyOtp(identifier, code);
+            localStorage.setItem('authAccessToken', data.access);
+            localStorage.setItem('authRefreshToken', data.refresh);
+            
+            // Загрузить полный профиль пользователя из API
+            try {
+                const profRes = await fetch(`${API_BASE_URL}/auth/profile/`, {
+                    headers: { 'Authorization': `Bearer ${data.access}` }
+                });
+                if (profRes.ok) {
+                    const user = await profRes.json();
+                    localStorage.setItem('authUser', JSON.stringify(user));
+                    console.log('User profile loaded:', user);
+                } else {
+                    localStorage.setItem('authUser', JSON.stringify(data.user));
+                }
+            } catch(err) {
+                console.error('Error loading profile:', err);
+                localStorage.setItem('authUser', JSON.stringify(data.user));
+            }
+
+                btn.innerHTML = '<i class="fas fa-check"></i> Успешно!';
+                btn.style.background = 'linear-gradient(135deg, #28a745 0%, #218838 100%)';
+            setTimeout(() => { window.location.href = 'indexPeop.html'; }, 600);
+        } catch (err) {
+            console.error(err);
+                btn.innerHTML = '<i class="fas fa-times"></i> Ошибка!';
+                btn.style.background = 'linear-gradient(135deg, #dc3545 0%, #c82333 100%)';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                btn.style.background = 'linear-gradient(135deg, #003366 0%, #003366 100%)';
+                    btn.disabled = false;
+            }, 1600);
+            }
+    });
+
+        // Сохранение логина при нажатии "Запомнить меня"
+    document.getElementById('remember').addEventListener('change', function() {
+        if (this.checked) {
+            console.log('Запомнить логин включен');
+                // В реальном приложении здесь будет сохранение в localStorage
+        } else {
+            console.log('Запомнить логин отключен');
+                // Удаление из localStorage
+        }
+    });
+</script>
+</body>
+</html>

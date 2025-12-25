@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проекты - ЦОПП15</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="auth-manager.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        a {
+            color: #ffffff;
+        }
+        :root {
+            --primary: #005a34;
+            --primary-light: #008552;
+            --secondary: #ff9800;
+            --light: #e9f5f0;
+            --dark: #003d24;
+            --gray: #5a7d71;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: #ffff;
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        .logo img {
+            height: 60px;
+            margin-right: 15px;
+        }
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        .nav-menu li {
+            margin-left: 25px;
+            position: relative;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+            color: #2F265E;
+        }
+        .nav-menu a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .nav-menu a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            padding: 10px 0;
+            display: none;
+            z-index: 100;
+        }
+        .dropdown-item {
+            display: block;
+            padding: 8px 15px;
+            color: #2F265E;
+            text-decoration: none;
+        }
+        .dropdown-item:hover {
+            background: #f5f5f5;
+        }
+        .nav-item:hover .dropdown {
+            display: block;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .search-container {
+            position: relative;
+        }
+        .search-input {
+            width: 200px;
+            padding: 12px 15px 12px 30px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .btn-login {
+            display: flex;
+            align-items: center;
+            background: #ff6b00;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .burger-menu {
+            display: none;
+        }
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0)), 
+            url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .page-header p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease;
+        }
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 80%;
+            height: 100vh;
+            background: #ffff;
+            z-index: 1000;
+            transition: left 0.3s ease;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .mobile-menu.show {
+            left: 0;
+        }
+        .mobile-nav {
+            list-style: none;
+        }
+        .mobile-nav-item {
+            margin-bottom: 15px;
+        }
+        .mobile-nav-link {
+            color: #2F265E;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 18px;
+            display: block;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .mobile-nav-link:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .mobile-dropdown-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #2F265E;
+            font-weight: 600;
+            padding: 10px;
+            cursor: pointer;
+        }
+        .mobile-dropdown {
+            display: none;
+            padding-left: 20px;
+            list-style: none;
+        }
+        .mobile-dropdown.show {
+            display: block;
+        }
+        .mobile-dropdown-item {
+            padding: 8px 0;
+        }
+        .mobile-dropdown-item a {
+            color: #2F265E;
+            text-decoration: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            .logo img {
+                height: 50px;
+                margin-right: 235px;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+            .nav-menu,
+            .header-actions .search-container {
+                display: none;
+            }
+        }
+        /* Filters */
+        .filters-section {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .filters-title {
+            font-size: 22px;
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        .reset-btn {
+            background: none;
+            border: 1px solid #2F265E;
+            color: #2F265E;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .reset-btn:hover {
+            background-color: #2F265E;
+            color: var(--white);
+        }
+
+        .filter-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2F265E;
+            font-size: 15px;
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            background-color: var(--white);
+            transition: border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .filter-group select:focus {
+            border-color: var(--primary-light);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 133, 82, 0.2);
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .project-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        .project-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+
+        .project-status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-planned {
+            background-color: #ff9800;
+            color: white;
+        }
+
+        .status-active {
+            background-color: #2196f3;
+            color: white;
+        }
+
+        .status-completed {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .project-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-category {
+            color: #003366;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-title {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #003366;
+            font-weight: 700;
+            flex-grow: 1;
+        }
+
+        .project-description {
+            color: var(--black);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+            color: #777;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .project-date, .project-team {
+            display: flex;
+            align-items: center;
+        }
+
+        .project-date i, .project-team i {
+            margin-right: 5px;
+            color: var(--primary-light);
+        }
+
+        .project-link {
+            display: block;
+            text-align: center;
+            background: linear-gradient(135deg, #2F265E 0%, #2F265E 100%);
+            color: var(--white);
+            text-decoration: none;
+            padding: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .project-link:hover {
+            background: linear-gradient(135deg, #2F265E 0%, #2F265E 100%);
+        }
+
+        .project-link i {
+            margin-left: 8px;
+            transition: transform 0.3s;
+        }
+
+        .project-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .pagination-list {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        .pagination-item a, 
+        .pagination-item span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid #ddd;
+        }
+
+        .pagination-item a:hover {
+            color: var(--primary);
+            border-color: #003366;
+        }
+
+        .pagination-item.active a {
+            background-color: #003366;
+            color: var(--white);
+            border-color: #003366;
+        }
+
+        .pagination-item.disabled span {
+            color: #ccc;
+            cursor: not-allowed;
+            border-color: #eee;
+        }
+
+        /* Footer */
+        footer {
+            color: var(--white);
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #ffffff;
+        }
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .projects-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            .nav-menu,
+            .header-actions .search-container {
+                display: none;
+            }
+            .close-menu {
+                text-align: right;
+                margin-bottom: 20px;
+                cursor: pointer;
+                font-size: 24px;
+            }
+            .burger-menu {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-menu {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-menu li {
+                margin: 5px 10px;
+            }
+            
+            .page-header h1 {
+                font-size: 32px;
+            }
+            
+            .page-header p {
+                font-size: 18px;
+            }
+            
+            .filter-controls {
+                flex-direction: column;
+            }
+            .close-menu {
+                text-align: right;
+                margin-bottom: 20px;
+                cursor: pointer;
+                font-size: 24px;
+            }
+            .burger-menu {
+                display: block;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header {
+                padding: 70px 20px;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pagination-list {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="images/copp.png" alt="Логотип ЦОПП15">
+            </div>
+            <!-- Навигация для десктопа -->
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="information.html" class="nav-link active">О центре</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Программы <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-item">Для школьников</a>
+                        <a href="#" class="dropdown-item">Для студентов</a>
+                        <a href="#" class="dropdown-item">Для взрослых</a>
+                        <a href="#" class="dropdown-item">Корпоративное обучение</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Проекты <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-item">Билет в будущее</a>
+                        <a href="#" class="dropdown-item">Содействие занятости</a>
+                        <a href="#" class="dropdown-item">Единая модель профориентации</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="news.html" class="nav-link">Новости</a>
+                </li>
+            </ul>
+
+            <!-- Поиск и вход -->
+            <div class="header-actions">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Поиск...">
+                </div>
+                <!-- Кнопка входа для неавторизованных пользователей -->
+                <a href="etrance.html" class="btn-login" id="loginButton">
+                    <i class="fas fa-user"></i>
+                    <span>Войти</span>
+                </a>
+                
+                <!-- Кнопка профиля для авторизованных пользователей -->
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <a href="profill.html" class="btn-profile" id="profileButton">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userName">Пользователь</span>
+                    </a>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="profill.html" class="dropdown-item">
+                            <i class="fas fa-user-circle"></i>
+                            Мой профиль
+                        </a>
+                        <a href="#" class="dropdown-item logout-link">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Выйти
+                        </a>
+                    </div>
+                </div>
+                <div class="burger-menu" id="burgerMenu">
+                    <div class="burger-line"></div>
+                    <div class="burger-line"></div>
+                    <div class="burger-line"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="close-menu" id="closeMenu">
+            <i class="fas fa-times"></i>
+        </div>
+        <ul class="mobile-nav">
+            <li class="mobile-nav-item">
+                <a href="information.html" class="mobile-nav-link">О центре</a>
+            </li>
+            <li class="mobile-nav-item">
+                <div class="mobile-dropdown-toggle">
+                    <span>Программы</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="mobile-dropdown">
+                    <a href="#" class="mobile-dropdown-item">Для школьников</a>
+                    <a href="#" class="mobile-dropdown-item">Для студентов</a>
+                    <a href="#" class="mobile-dropdown-item">Для взрослых</a>
+                    <a href="#" class="mobile-dropdown-item">Для пенсионеров</a>
+                    <a href="#" class="mobile-dropdown-item">Корпоративное обучение</a>
+                </div>
+            </li>
+            <li class="mobile-nav-item">
+                <div class="mobile-dropdown-toggle">
+                    <span>Проекты</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="mobile-dropdown">
+                    <a href="#" class="mobile-dropdown-item">Первая профессия школьника</a>
+                    <a href="#" class="mobile-dropdown-item">Содействие занятости</a>
+                    <a href="#" class="mobile-dropdown-item">Каникулы с ЦОПП</a>
+                    <a href="#" class="mobile-dropdown-item">Профессиональное обучение</a>
+                </div>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="news.html" class="mobile-nav-link">Новости</a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="contacts.html" class="mobile-nav-link">Контакты</a>
+            </li>
+            <li class="mobile-nav-item">
+                <a href="etrance.html" class="mobile-nav-link">Войти</a>
+            </li>
+        </ul>
+    </div>
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>Наши проекты</h1>
+        <p>Инновационные инициативы и программы, реализуемые Центром опережающей профессиональной подготовки для развития профессионального образования в регионе</p>
+    </div>
+</section>
+
+<!-- Main Content -->
+<main class="container">
+    <!-- Filters Section -->
+    <section class="filters-section">
+        <div class="filters-header">
+            <h3 class="filters-title">Фильтр проектов</h3>
+            <button class="reset-btn">Сбросить фильтры</button>
+        </div>
+        <div class="filter-controls">
+            <div class="filter-group">
+                <label for="category">Категория</label>
+                <select id="category">
+                    <option value="all">Все категории</option>
+                    <option value="it">Цифровые технологии</option>
+                    <option value="education">Образовательные программы</option>
+                    <option value="industry">Промышленность</option>
+                    <option value="eco">Экология</option>
+                    <option value="social">Социальные проекты</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="status">Статус</label>
+                <select id="status">
+                    <option value="all">Все статусы</option>
+                    <option value="planned">Планируется</option>
+                    <option value="active">В процессе</option>
+                    <option value="completed">Завершён</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="year">Год реализации</label>
+                <select id="year">
+                    <option value="all">Все годы</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="projects-grid" id="projects-grid">
+        <!-- Projects will be loaded by JavaScript -->
+    </section>
+
+    <!-- Pagination -->
+    <section class="pagination">
+        <ul class="pagination-list">
+            <li class="pagination-item disabled"><span><i class="fas fa-chevron-left"></i></span></li>
+            <li class="pagination-item active"><a href="#">1</a></li>
+            <li class="pagination-item"><a href="#">2</a></li>
+            <li class="pagination-item"><a href="#">3</a></li>
+            <li class="pagination-item"><a href="#"><i class="fas fa-chevron-right"></i></a></li>
+        </ul>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ЦОПП15</h3>
+                <p style="color: #fff; margin-bottom: 20px;">Центр опережающей профессиональной подготовки №15 - инновационная площадка для профессионального развития и подготовки кадров будущего.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Навигация</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Главная</a></li>
+                    <li><a href="#">О центре</a></li>
+                    <li><a href="#">Программы обучения</a></li>
+                    <li><a href="#">Партнеры</a></li>
+                    <li><a href="#">Новости</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Полезные ссылки</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Министерство образования</a></li>
+                    <li><a href="#">Национальные проекты</a></li>
+                    <li><a href="#">WorldSkills Russia</a></li>
+                    <li><a href="#">ЦОПП России</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> г. Владикавказ, ул. Галковского, дом 221</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> +7 (8672) 51-12-38</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> copp15@mail.ru</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025  Центр опережающей профессиональной подготовки №15. Все права защищены.
+        </div>
+    </div>
+</footer>
+
+<script>
+  // Мобильное меню
+    const burgerMenu = document.getElementById('burgerMenu');
+    const closeMenu = document.getElementById('closeMenu');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    burgerMenu.addEventListener('click', () => {
+        mobileMenu.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    });
+
+    closeMenu.addEventListener('click', () => {
+        mobileMenu.classList.remove('show');
+        document.body.style.overflow = 'auto';
+    });
+
+        // Раскрытие подменю в мобильном меню
+    const dropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+    dropdownToggles.forEach(toggle => {
+        toggle.addEventListener('click', () => {
+            const icon = toggle.querySelector('i');
+            const dropdown = toggle.nextElementSibling;
+            dropdown.classList.toggle('show');
+
+            if (icon.classList.contains('fa-chevron-down')) {
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        });
+    });
+        // Project data
+    const projectsData = [
+        {
+            id: 1,
+            title: "Цифровая академия для школьников",
+            category: "it",
+            description: "Программа обучения школьников основам программирования, веб-разработки и кибербезопасности. Участники получают практические навыки и создают собственные проекты.",
+            image: "https://images.unsplash.com/photo-1550439062-609e1531270e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=900&q=80",
+            status: "active",
+            year: 2023,
+            participants: 120,
+            date: "Март 2023 - Декабрь 2023"
+        },
+        {
+            id: 2,
+            title: "Эко-лаборатория для устойчивого развития",
+            category: "eco",
+            description: "Создание современной лаборатории для исследования экологических проблем и разработки решений в области устойчивого развития и переработки отходов.",
+            image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=900&q=80",
+            status: "completed",
+            year: 2022,
+            participants: 80,
+            date: "Апрель 2022 - Ноябрь 2022"
+        },
+        {
+            id: 3,
+            title: "Центр промышленной робототехники",
+            category: "industry",
+            description: "Создание учебного центра с современным оборудованием для подготовки специалистов в области промышленной автоматизации и робототехники.",
+            image: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=900&q=80",
+            status: "active",
+            year: 2023,
+            participants: 65,
+            date: "Январь 2023 - Июнь 2024"
+        },
+        {
+            id: 4,
+            title: "Программа переподготовки педагогов",
+            category: "education",
+            description: "Обучение преподавателей колледжей современным методикам преподавания и использованию цифровых технологий в образовательном процессе.",
+            image: "https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=900&q=80",
+            status: "completed",
+            year: 2022,
+            participants: 150,
+            date: "Сентябрь 2021 - Май 2022"
+        },
+        {
+            id: 5,
+            title: "Инклюзивная мастерская",
+            category: "social",
+            description: "Создание производственно-образовательной площадки для людей с ограниченными возможностями здоровья с обучением современным профессиям.",
+            image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=900&q=80",
+            status: "active",
+            year: 2023,
+            participants: 45,
+            date: "Февраль 2023 - Октябрь 2023"
+        },
+        {
+            id: 6,
+            title: "Цифровая платформа профориентации",
+            category: "it",
+            description: "Разработка онлайн-платформы для профориентации школьников с использованием VR-технологий и искусственного интеллекта.",
+            image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=900&q=80",
+            status: "planned",
+            year: 2023,
+            participants: 30,
+            date: "Планируется: Октябрь 2023"
+        }
+    ];
+
+        // Category names
+    const categoryNames = {
+        it: "Цифровые технологии",
+        education: "Образовательные программы",
+        industry: "Промышленность",
+        eco: "Экология",
+        social: "Социальные проекты"
+    };
+
+        // Status names
+    const statusNames = {
+        planned: "Планируется",
+        active: "В процессе",
+        completed: "Завершён"
+    };
+
+        // Status classes
+    const statusClasses = {
+        planned: "status-planned",
+        active: "status-active",
+        completed: "status-completed"
+    };
+
+        // Function to render projects
+    function renderProjects(projects) {
+        const projectsGrid = document.getElementById('projects-grid');
+        projectsGrid.innerHTML = '';
+
+        if (projects.length === 0) {
+            projectsGrid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 40px;">
+                        <i class="fas fa-folder-open" style="font-size: 60px; color: #008552; margin-bottom: 20px;"></i>
+                        <h3>Проекты не найдены</h3>
+                        <p>Попробуйте изменить параметры фильтра</p>
+                    </div>
+            `;
+            return;
+        }
+
+        projects.forEach(project => {
+            const card = document.createElement('div');
+            card.className = 'project-card';
+            card.innerHTML = `
+                    <div class="project-image">
+                        <img src="${project.image}" alt="${project.title}">
+                        <span class="project-status ${statusClasses[project.status]}">${statusNames[project.status]}</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-category">${categoryNames[project.category]}</div>
+                        <h3 class="project-title">${project.title}</h3>
+                        <p class="project-description">${project.description}</p>
+                        <div class="project-meta">
+                            <div class="project-date">
+                                <i class="far fa-calendar-alt"></i> ${project.date}
+                            </div>
+                            <div class="project-team">
+                                <i class="fas fa-users"></i> ${project.participants} участников
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="project-link">Подробнее о проекте <i class="fas fa-arrow-right"></i></a>
+            `;
+            projectsGrid.appendChild(card);
+        });
+    }
+
+        // Initial render
+    renderProjects(projectsData);
+
+        // Filter functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const categorySelect = document.getElementById('category');
+        const statusSelect = document.getElementById('status');
+        const yearSelect = document.getElementById('year');
+        const resetBtn = document.querySelector('.reset-btn');
+
+        function filterProjects() {
+            const categoryValue = categorySelect.value;
+            const statusValue = statusSelect.value;
+            const yearValue = yearSelect.value;
+
+            const filteredProjects = projectsData.filter(project => {
+                const categoryMatch = categoryValue === 'all' || project.category === categoryValue;
+                const statusMatch = statusValue === 'all' || project.status === statusValue;
+                const yearMatch = yearValue === 'all' || project.year === parseInt(yearValue);
+
+                return categoryMatch && statusMatch && yearMatch;
+            });
+
+            renderProjects(filteredProjects);
+        }
+
+            // Event listeners
+        categorySelect.addEventListener('change', filterProjects);
+        statusSelect.addEventListener('change', filterProjects);
+        yearSelect.addEventListener('change', filterProjects);
+
+        resetBtn.addEventListener('click', function() {
+            categorySelect.value = 'all';
+            statusSelect.value = 'all';
+            yearSelect.value = 'all';
+            filterProjects();
+        });
+
+            // Pagination functionality
+        const paginationItems = document.querySelectorAll('.pagination-item:not(.disabled) a');
+        paginationItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector('.pagination-item.active').classList.remove('active');
+                this.parentElement.classList.add('active');
+                    // In a real app, you would fetch the corresponding page data here
+            });
+        });
+
+            // Project card interaction
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.project-link')) {
+                e.preventDefault();
+                const projectCard = e.target.closest('.project-card');
+                projectCard.classList.add('project-active');
+                setTimeout(() => {
+                    alert('Переход на страницу проекта');
+                        // window.location.href = 'project-details.html';
+                }, 300);
+            }
+        });
+    });
+</script>
+</body>
+</html>

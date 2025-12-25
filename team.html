@@ -1,0 +1,1215 @@
+                    <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Коллектив ЦОПП РСО-Алания</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
+    <script src="auth-manager.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2F265E;
+            --secondary-color: #27ae60;
+            --accent-color: #3498db;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 15px 45px rgba(0, 0, 0, 0.15);
+            --border-radius: 15px;
+            --transition: all 0.4s ease;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--bg-light) 0%, #eef2f6 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+            
+        /* Header Section */
+        .header-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #34495e 100%);
+            color: var(--white);
+            padding: 80px 0;
+            margin: -20px -20px 60px -20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.05)"/><circle cx="10" cy="60" r="0.5" fill="rgba(255,255,255,0.05)"/><circle cx="90" cy="40" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .header-content h1 {
+            font-family: 'Raleway', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .header-content p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        .contact-item i {
+            font-size: 20px;
+            color: var(--secondary-color);
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: 'Raleway', sans-serif;
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--primary-color);
+            border-radius: 3px;
+            bottom: -10px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 30px auto 0;
+            line-height: 1.8;
+        }
+
+        /* Filters */
+        .team-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+            gap: 15px;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin: 5px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--primary-color);
+            transition: width 0.5s ease;
+            z-index: -1;
+            border-radius: 50px;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            color: var(--white);
+        }
+
+        .filter-btn:hover::before,
+        .filter-btn.active::before {
+            width: 100%;
+        }
+
+        /* Team Grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .team-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            text-align: center;
+            animation: fadeInUp 0.6s ease-out;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .team-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .team-photo {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+        }
+
+        .team-card:hover .team-photo {
+            transform: scale(1.05);
+        }
+
+        .team-info {
+            padding: 35px 25px 30px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .team-info h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .team-position {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .team-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--primary-color);
+            margin: 0 auto 20px;
+            border-radius: 3px;
+        }
+
+        .team-bio {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            font-size: 15px;
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+
+        .team-department {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 6px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(47, 38, 94, 0.3);
+        }
+
+        .view-profile {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            margin-top: auto;
+            align-self: center;
+        }
+
+        .view-profile:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(47, 38, 94, 0.3);
+        }
+
+        /* Modal */
+        .team-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 40px 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--white);
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            position: relative;
+            transform: translateY(30px);
+            transition: transform 0.4s ease;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            background: #e74c3c;
+            transform: rotate(90deg);
+        }
+
+        .close-btn i {
+            color: var(--white);
+            font-size: 24px;
+        }
+
+        .modal-main {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .modal-photo {
+            flex: 1;
+            min-width: 300px;
+            height: 500px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+        }
+
+        .modal-details {
+            flex: 1;
+            min-width: 300px;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-details h2 {
+            font-size: 36px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .modal-position {
+            font-size: 22px;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .modal-bio {
+            color: var(--text-light);
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .detail-item h4 {
+            font-size: 14px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .detail-item p {
+            font-size: 18px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .team-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header-content h1 {
+                font-size: 36px;
+            }
+            
+            .contact-info {
+                gap: 20px;
+            }
+            
+            .modal-main {
+                flex-direction: column;
+            }
+            
+            .modal-photo {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 28px;
+            }
+            
+            .header-content p {
+                font-size: 16px;
+            }
+            
+            .section-header h2 {
+                font-size: 32px;
+            }
+            
+            .section-header p {
+                font-size: 16px;
+            }
+            
+            .modal-details {
+                padding: 30px;
+            }
+            
+            .modal-details h2 {
+                font-size: 28px;
+            }
+            
+            .modal-position {
+                font-size: 18px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .filter-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <div class="header-section">
+        <div class="container">
+            <div class="header-content">
+                <h1>Коллектив ЦОПП РСО-Алания</h1>
+                <p>Познакомьтесь с профессионалами Центра опережающей профессиональной подготовки Республики Северная Осетия-Алания. Наша команда объединяет экспертов в области образования, технологий и профессионального развития.</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>copp15@mail.ru</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (8672) 51-12-38</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>г. Владикавказ, ул. Галковского, дом 221</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Наша команда</h2>
+                <p>Профессионалы, которые делают ЦОПП РСО-Алания центром инноваций в области профессионального образования</p>
+            </div>
+
+            <div class="team-filters">
+                <button class="filter-btn active" data-filter="all">Все сотрудники</button>
+                <button class="filter-btn" data-filter="management">Руководство</button>
+                <button class="filter-btn" data-filter="education">Образование</button>
+                <button class="filter-btn" data-filter="technical">Техническая поддержка</button>
+                <button class="filter-btn" data-filter="administration">Администрация</button>
+            </div>
+
+            <div class="team-grid">
+                <!-- Руководитель -->
+                <div class="team-card" data-department="management">
+                    <div class="team-department">Руководство</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Кучиев Батраз Владимирович</h3>
+                        <span class="team-position">Руководитель</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Руководитель Центра опережающей профессиональной подготовки РСО-Алания. Эксперт в области профессионального образования с многолетним опытом управления образовательными проектами.</p>
+                        <a href="#" class="view-profile open-modal" data-id="1">Подробнее</a>
+                    </div>
+                </div>
+
+                <!-- Заместитель руководителя -->
+                <div class="team-card" data-department="management">
+                    <div class="team-department">Руководство</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Хадикова Элина Казбековна</h3>
+                        <span class="team-position">Заместитель руководителя</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Заместитель руководителя по учебно-методической работе. Специалист в области разработки образовательных программ и методического сопровождения.</p>
+                        <a href="#" class="view-profile open-modal" data-id="2">Подробнее</a>
+                    </div>
+                </div>
+
+                <!-- Заместитель руководителя -->
+                <div class="team-card" data-department="management">
+                    <div class="team-department">Руководство</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Хачирова Бэлла Ермаковна</h3>
+                        <span class="team-position">Заместитель руководителя</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Заместитель руководителя по административно-хозяйственной работе. Обеспечивает эффективное функционирование всех подразделений центра.</p>
+                        <a href="#" class="view-profile open-modal" data-id="3">Подробнее</a>
+                    </div>
+                </div>
+
+                <!-- Заведующий учебным хозяйством -->
+                <div class="team-card" data-department="technical">
+                    <div class="team-department">Техническая поддержка</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Демеев Сослан Феликоович</h3>
+                        <span class="team-position">Заведующий учебным хозяйством</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Заведующий учебным хозяйством. Отвечает за материально-техническое обеспечение образовательного процесса и развитие учебной базы.</p>
+                        <a href="#" class="view-profile open-modal" data-id="4">Подробнее</a>
+                    </div>
+                </div>
+
+                <!-- Бухгалтер -->
+                <div class="team-card" data-department="administration">
+                    <div class="team-department">Администрация</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Алборова Альбина Сослановна</h3>
+                        <span class="team-position">Бухгалтер</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Главный бухгалтер центра. Обеспечивает ведение финансового учета и отчетности в соответствии с требованиями законодательства.</p>
+                        <a href="#" class="view-profile open-modal" data-id="5">Подробнее</a>
+                    </div>
+                </div>
+
+                <!-- Системный администратор -->
+                <div class="team-card" data-department="technical">
+                    <div class="team-department">Техническая поддержка</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Годжиев Аслан Хасанбекович</h3>
+                        <span class="team-position">Системный администратор</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Системный администратор. Обеспечивает стабильную работу IT-инфраструктуры центра и техническую поддержку пользователей.</p>
+                        <a href="#" class="view-profile open-modal" data-id="6">Подробнее</a>
+                    </div>
+                </div>
+
+                <!-- Тьюторы -->
+                <div class="team-card" data-department="education">
+                    <div class="team-department">Образование</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Паар Валерия Бернтовна</h3>
+                        <span class="team-position">Тьютор</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Тьютор по направлению профессиональной подготовки. Специализируется на индивидуальном сопровождении обучающихся и адаптации образовательных программ.</p>
+                        <a href="#" class="view-profile open-modal" data-id="7">Подробнее</a>
+                    </div>
+                </div>
+
+                <div class="team-card" data-department="education">
+                    <div class="team-department">Образование</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Суменов Ролан Олегович</h3>
+                        <span class="team-position">Тьютор</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Тьютор по направлению профессиональной подготовки. Опытный педагог с глубокими знаниями в области современных образовательных технологий.</p>
+                        <a href="#" class="view-profile open-modal" data-id="8">Подробнее</a>
+                    </div>
+                </div>
+
+                <div class="team-card" data-department="education">
+                    <div class="team-department">Образование</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Михеева Оксана Борисовна</h3>
+                        <span class="team-position">Тьютор</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Тьютор по направлению профессиональной подготовки. Специализируется на работе с различными категориями обучающихся и применении инновационных методов обучения.</p>
+                        <a href="#" class="view-profile open-modal" data-id="9">Подробнее</a>
+                    </div>
+                </div>
+
+                <!-- Программисты-разработчики -->
+                <div class="team-card" data-department="technical">
+                    <div class="team-department">Техническая поддержка</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Гусалов Марк Ахсарбекович</h3>
+                        <span class="team-position">Программист-разработчик</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Программист-разработчик. Создает и поддерживает программное обеспечение для образовательных процессов и цифровых платформ центра.</p>
+                        <a href="#" class="view-profile open-modal" data-id="10">Подробнее</a>
+                    </div>
+                </div>
+
+                <div class="team-card" data-department="technical">
+                    <div class="team-department">Техническая поддержка</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Гагулаев Давид Валерьевич</h3>
+                        <span class="team-position">Программист-разработчик</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Программист-разработчик. Специализируется на разработке веб-приложений и интеграции образовательных систем.</p>
+                        <a href="#" class="view-profile open-modal" data-id="11">Подробнее</a>
+                    </div>
+                </div>
+
+                <!-- Мастера производственного обучения -->
+                <div class="team-card" data-department="education">
+                    <div class="team-department">Образование</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Хачатурянц Анжела Григорьевна</h3>
+                        <span class="team-position">Мастер производственного обучения</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Мастер производственного обучения. Обеспечивает практическую подготовку обучающихся по профессиональным программам.</p>
+                        <a href="#" class="view-profile open-modal" data-id="12">Подробнее</a>
+                    </div>
+                </div>
+
+                <div class="team-card" data-department="education">
+                    <div class="team-department">Образование</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Хачирова Людмила Мухарбековна</h3>
+                        <span class="team-position">Мастер производственного обучения</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Мастер производственного обучения. Специализируется на практическом обучении и формировании профессиональных компетенций.</p>
+                        <a href="#" class="view-profile open-modal" data-id="13">Подробнее</a>
+                    </div>
+                </div>
+
+                <div class="team-card" data-department="education">
+                    <div class="team-department">Образование</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Маркарян Бенямин Мхитарович</h3>
+                        <span class="team-position">Мастер производственного обучения</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Мастер производственного обучения. Опытный специалист в области практического обучения и профессиональной подготовки.</p>
+                        <a href="#" class="view-profile open-modal" data-id="14">Подробнее</a>
+                    </div>
+                </div>
+
+                <!-- Специалисты -->
+                <div class="team-card" data-department="administration">
+                    <div class="team-department">Администрация</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Цорионова Анастасия Вадимовна</h3>
+                        <span class="team-position">Специалист по организации социальной сферы</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Специалист по организации социальной сферы. Координирует социальные программы и взаимодействие с партнерами центра.</p>
+                        <a href="#" class="view-profile open-modal" data-id="15">Подробнее</a>
+                    </div>
+                </div>
+
+                <!-- Методисты -->
+                <div class="team-card" data-department="education">
+                    <div class="team-department">Образование</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Костанова Тамилла Тимуровна</h3>
+                        <span class="team-position">Методист</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Методист. Разрабатывает и совершенствует образовательные программы, обеспечивает методическое сопровождение учебного процесса.</p>
+                        <a href="#" class="view-profile open-modal" data-id="16">Подробнее</a>
+                    </div>
+                </div>
+
+                <div class="team-card" data-department="education">
+                    <div class="team-department">Образование</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Ревазова Аделина Николаевна</h3>
+                        <span class="team-position">Мастер производственного обучения</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Мастер производственного обучения. Имеет опыт руководства проектами школьников и подготовки к конкурсам.</p>
+                        <a href="#" class="view-profile open-modal" data-id="17">Подробнее</a>
+                    </div>
+                </div>
+
+                <!-- Администратор -->
+                <div class="team-card" data-department="administration">
+                    <div class="team-department">Администрация</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Танделова Камилла Таймуразовна</h3>
+                        <span class="team-position">Администратор</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Администратор. Обеспечивает организационную поддержку деятельности центра и координацию административных процессов.</p>
+                        <a href="#" class="view-profile open-modal" data-id="18">Подробнее</a>
+                    </div>
+                </div>
+
+                <!-- Специалист администрации -->
+                <div class="team-card" data-department="administration">
+                    <div class="team-department">Администрация</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Опарина Наталья Васильевна</h3>
+                        <span class="team-position">Методист</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Специалист администрации. Обеспечивает административную поддержку деятельности центра и координацию документооборота.</p>
+                        <a href="#" class="view-profile open-modal" data-id="20">Подробнее</a>
+                    </div>
+                </div>
+
+                <!-- Аналитик -->
+                <div class="team-card" data-department="technical">
+                    <div class="team-department">Техническая поддержка</div>
+                    <div class="team-photo"></div>
+                    <div class="team-info">
+                        <h3>Кокоев Хетаг Русланович</h3>
+                        <span class="team-position">Аналитик</span>
+                        <div class="team-divider"></div>
+                        <p class="team-bio">Аналитик. Проводит анализ образовательных процессов, мониторинг эффективности программ и разработку аналитических отчетов.</p>
+                        <a href="#" class="view-profile open-modal" data-id="19">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Modal System -->
+    <div id="team-modal" class="team-modal">
+        <div class="modal-content">
+            <div class="close-btn">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="modal-main">
+                <div class="modal-photo"></div>
+                <div class="modal-details">
+                    <h2 id="modal-name">Имя сотрудника</h2>
+                    <div class="modal-position" id="modal-position">Должность</div>
+                    <p class="modal-bio" id="modal-bio">Подробная информация о сотруднике</p>
+                    
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <h4>Опыт работы</h4>
+                            <p id="modal-experience">5+ лет</p>
+                        </div>
+                        <div class="detail-item">
+                            <h4>Образование</h4>
+                            <p id="modal-education">Высшее</p>
+                        </div>
+                        <div class="detail-item">
+                            <h4>Email</h4>
+                            <p id="modal-email">copp15@mail.ru</p>
+                        </div>
+                        <div class="detail-item">
+                            <h4>Телефон</h4>
+                            <p id="modal-phone">+7 (8672) 51-12-38</p>
+                        </div>
+                        <div class="detail-item">
+                            <h4>Специализация</h4>
+                            <p id="modal-specialization">Профессиональное образование</p>
+                        </div>
+                        <div class="detail-item">
+                            <h4>Достижения</h4>
+                            <p id="modal-achievements">Эксперт в своей области</p>
+                        </div>
+                        </div>
+                        </div>
+                        </div>
+                        </div>
+    </div>
+
+    <script>
+        // Team data
+        const teamData = {
+            1: {
+                name: "Кучиев Батраз Владимирович",
+                position: "Руководитель",
+                bio: "Руководитель Центра опережающей профессиональной подготовки РСО-Алания. Эксперт в области профессионального образования с многолетним опытом управления образовательными проектами. Под его руководством центр стал ведущим учреждением в регионе по подготовке специалистов различных направлений.",
+                experience: "15+ лет",
+                education: "Высшее педагогическое",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Управление образованием",
+                achievements: "Руководитель года в сфере образования"
+            },
+            2: {
+                name: "Хадикова Элина Казбековна",
+                position: "Заместитель руководителя",
+                bio: "Заместитель руководителя по учебно-методической работе. Специалист в области разработки образовательных программ и методического сопровождения. Имеет большой опыт в создании инновационных образовательных технологий и адаптации программ под современные требования рынка труда.",
+                experience: "12+ лет",
+                education: "Высшее педагогическое",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Методическая работа",
+                achievements: "Автор 20+ образовательных программ"
+            },
+            3: {
+                name: "Хачирова Бэлла Ермаковна",
+                position: "Заместитель руководителя",
+                bio: "Заместитель руководителя по административно-хозяйственной работе. Обеспечивает эффективное функционирование всех подразделений центра. Специализируется на организации административных процессов и обеспечении материально-технической базы образовательного процесса.",
+                experience: "10+ лет",
+                education: "Высшее управленческое",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Административное управление",
+                achievements: "Эффективный менеджер"
+            },
+            4: {
+                name: "Демеев Сослан Феликоович",
+                position: "Заведующий учебным хозяйством",
+                bio: "Заведующий учебным хозяйством. Отвечает за материально-техническое обеспечение образовательного процесса и развитие учебной базы. Обеспечивает современное оборудование и технологии для практического обучения студентов.",
+                experience: "8+ лет",
+                education: "Высшее техническое",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Материально-техническое обеспечение",
+                achievements: "Модернизация учебной базы"
+            },
+            5: {
+                name: "Алборова Альбина Сослановна",
+                position: "Бухгалтер",
+                bio: "Главный бухгалтер центра. Обеспечивает ведение финансового учета и отчетности в соответствии с требованиями законодательства. Специализируется на бюджетном учете и финансовом планировании образовательных программ.",
+                experience: "7+ лет",
+                education: "Высшее экономическое",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Финансовый учет",
+                achievements: "Сертифицированный бухгалтер"
+            },
+            6: {
+                name: "Годжиев Аслан Хасанбекович",
+                position: "Системный администратор",
+                bio: "Системный администратор. Обеспечивает стабильную работу IT-инфраструктуры центра и техническую поддержку пользователей. Специализируется на сетевых технологиях, информационной безопасности и автоматизации образовательных процессов.",
+                experience: "6+ лет",
+                education: "Высшее техническое",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "IT-инфраструктура",
+                achievements: "Сертификат Microsoft"
+            },
+            7: {
+                name: "Паар Валерия Бернтовна",
+                position: "Тьютор",
+                bio: "Тьютор по направлению профессиональной подготовки. Специализируется на индивидуальном сопровождении обучающихся и адаптации образовательных программ. Имеет опыт работы с различными категориями студентов и применении современных педагогических технологий.",
+                experience: "5+ лет",
+                education: "Высшее педагогическое",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Тьюторское сопровождение",
+                achievements: "Лучший тьютор года"
+            },
+            8: {
+                name: "Суменов Ролан Олегович",
+                position: "Тьютор",
+                bio: "Тьютор по направлению профессиональной подготовки. Опытный педагог с глубокими знаниями в области современных образовательных технологий. Специализируется на дистанционном обучении и цифровых образовательных платформах.",
+                experience: "4+ года",
+                education: "Высшее педагогическое",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Цифровые технологии",
+                achievements: "Эксперт по дистанционному обучению"
+            },
+            9: {
+                name: "Михеева Оксана Борисовна",
+                position: "Тьютор",
+                bio: "Тьютор по направлению профессиональной подготовки. Специализируется на работе с различными категориями обучающихся и применении инновационных методов обучения. Имеет опыт в проектной деятельности и командной работе.",
+                experience: "6+ лет",
+                education: "Высшее педагогическое",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Инновационные методы",
+                achievements: "Автор методических разработок"
+            },
+            10: {
+                name: "Гусалов Марк Ахсарбекович",
+                position: "Программист-разработчик",
+                bio: "Программист-разработчик. Создает и поддерживает программное обеспечение для образовательных процессов и цифровых платформ центра. Специализируется на веб-разработке, мобильных приложениях и системах управления обучением.",
+                experience: "5+ лет",
+                education: "Высшее техническое",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Веб-разработка",
+                achievements: "Разработчик года"
+            },
+            11: {
+                name: "Гагулаев Давид Валерьевич",
+                position: "Программист-разработчик",
+                bio: "Программист-разработчик. Специализируется на разработке веб-приложений и интеграции образовательных систем. Имеет опыт работы с современными технологиями программирования и базами данных.",
+                experience: "4+ года",
+                education: "Высшее техническое",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Системная интеграция",
+                achievements: "Сертификат Oracle"
+            },
+            12: {
+                name: "Хачатурянц Анжела Григорьевна",
+                position: "Мастер производственного обучения",
+                bio: "Мастер производственного обучения. Обеспечивает практическую подготовку обучающихся по профессиональным программам. Специализируется на работе с современным оборудованием и технологиями производства.",
+                experience: "8+ лет",
+                education: "Высшее техническое",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Производственное обучение",
+                achievements: "Мастер года"
+            },
+            13: {
+                name: "Хачирова Людмила Мухарбековна",
+                position: "Мастер производственного обучения",
+                bio: "Мастер производственного обучения. Специализируется на практическом обучении и формировании профессиональных компетенций. Имеет большой опыт работы с различными видами оборудования и технологическими процессами.",
+                experience: "7+ лет",
+                education: "Высшее техническое",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Технологические процессы",
+                achievements: "Эксперт по оборудованию"
+            },
+            14: {
+                name: "Маркарян Бенямин Мхитарович",
+                position: "Мастер производственного обучения",
+                bio: "Мастер производственного обучения. Опытный специалист в области практического обучения и профессиональной подготовки. Специализируется на работе с современными технологиями и инновационными методами обучения.",
+                experience: "6+ лет",
+                education: "Высшее техническое",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Инновационные технологии",
+                achievements: "Новатор в обучении"
+            },
+            15: {
+                name: "Цорионова Анастасия Вадимовна",
+                position: "Специалист по организации социальной сферы",
+                bio: "Специалист по организации социальной сферы. Координирует социальные программы и взаимодействие с партнерами центра. Обеспечивает социальную поддержку обучающихся и развитие социального партнерства.",
+                experience: "5+ лет",
+                education: "Высшее социальное",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Социальная работа",
+                achievements: "Лучший социальный работник"
+            },
+            16: {
+                name: "Костанова Тамилла Тимуровна",
+                position: "Методист",
+                bio: "Методист. Разрабатывает и совершенствует образовательные программы, обеспечивает методическое сопровождение учебного процесса. Специализируется на создании учебно-методических комплексов и адаптации программ под современные требования.",
+                experience: "6+ лет",
+                education: "Высшее педагогическое",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Методическая работа",
+                achievements: "Автор методических пособий"
+            },
+            17: {
+                name: "Ревазова Аделина Николаевна",
+                position: "Мастер производственного обучения",
+                bio: "Мастер производственного обучения. Имеет опыт руководства проектами школьников и подготовки к конкурсам. В 2023 году группа школьников под её руководством заняла 1 место, а в 2024 году другая группа выиграла конкурс 'Пилоты будущего'.",
+                experience: "2 года",
+                education: "Высшее СОГУ",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Преподовательская деятельность",
+                achievements: "1 место в конкурсе 2023 года, победа в конкурсе 'Пилоты будущего' 2024 года"
+            },
+            18: {
+                name: "Танделова Камилла Таймуразовна",
+                position: "Администратор",
+                bio: "Администратор. Обеспечивает организационную поддержку деятельности центра и координацию административных процессов. Специализируется на документообороте, планировании мероприятий и взаимодействии с внешними организациями.",
+                experience: "3+ года",
+                education: "Высшее управленческое",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Административная работа",
+                achievements: "Организатор года"
+            },
+            19: {
+                name: "Кокоев Хетаг Русланович",
+                position: "Аналитик",
+                bio: "Аналитик. Проводит анализ образовательных процессов, мониторинг эффективности программ и разработку аналитических отчетов. Специализируется на статистическом анализе, прогнозировании и оценке качества образования.",
+                experience: "5+ лет",
+                education: "Высшее экономическое",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Аналитика и статистика",
+                achievements: "Лучший аналитик"
+            },
+            20: {
+                name: "Опарина Наталья Васильевна",
+                position: "Специалист администрации",
+                bio: "Почетная грамота Республики Северная Осетия - Алания «За плодотворную деятельность в области образования», 2019 г. Занималась разработкой и сопровождением реализации образовательных программ СПО с применением новой образовательной технологии «Профессионалитет»;",
+                experience: "20+ лет",
+                education: "Высшее управленческое",
+                email: "copp15@mail.ru",
+                phone: "+7 (8672) 51-12-38",
+                specialization: "Административная работа",
+                achievements: "Эксперт по документообороту"
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const teamCards = document.querySelectorAll('.team-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+
+                    // Add active class to current button
+                    button.classList.add('active');
+
+                    const filter = button.getAttribute('data-filter');
+
+                    // Show/hide cards with animation
+                    teamCards.forEach((card, index) => {
+                        if (filter === 'all' || card.getAttribute('data-department') === filter) {
+                            card.style.display = 'block';
+                            card.style.animation = `fadeInUp 0.6s ease-out ${index * 0.1}s both`;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Modal functionality
+            const openModalButtons = document.querySelectorAll('.open-modal');
+            const modal = document.getElementById('team-modal');
+            const closeBtn = modal.querySelector('.close-btn');
+
+            openModalButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const memberId = parseInt(button.getAttribute('data-id'));
+                    const memberData = teamData[memberId];
+                    
+                    if (memberData) {
+                        // Update modal content
+                        document.getElementById('modal-name').textContent = memberData.name;
+                        document.getElementById('modal-position').textContent = memberData.position;
+                        document.getElementById('modal-bio').textContent = memberData.bio;
+                        document.getElementById('modal-experience').textContent = memberData.experience;
+                        document.getElementById('modal-education').textContent = memberData.education;
+                        document.getElementById('modal-email').textContent = memberData.email;
+                        document.getElementById('modal-phone').textContent = memberData.phone;
+                        document.getElementById('modal-specialization').textContent = memberData.specialization;
+                        document.getElementById('modal-achievements').textContent = memberData.achievements;
+                        
+                        // Show modal with animation
+                    modal.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+
+                    setTimeout(() => {
+                        modal.style.opacity = '1';
+                        modal.querySelector('.modal-content').style.transform = 'translateY(0)';
+                    }, 10);
+                    }
+                });
+            });
+
+            // Close modal
+            closeBtn.addEventListener('click', () => {
+                        modal.style.opacity = '0';
+                        modal.querySelector('.modal-content').style.transform = 'translateY(30px)';
+
+                        setTimeout(() => {
+                            modal.style.display = 'none';
+                        }, 300);
+                    document.body.style.overflow = '';
+            });
+
+            // Close modal when clicking outside
+            modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.style.opacity = '0';
+                        modal.querySelector('.modal-content').style.transform = 'translateY(30px)';
+
+                        setTimeout(() => {
+                            modal.style.display = 'none';
+                        }, 300);
+                        document.body.style.overflow = '';
+                    }
+                });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.style.display === 'block') {
+                    modal.style.opacity = '0';
+                    modal.querySelector('.modal-content').style.transform = 'translateY(30px)';
+                    
+                    setTimeout(() => {
+                        modal.style.display = 'none';
+                    }, 300);
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // Smooth scrolling for better UX
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add loading animation
+            const cards = document.querySelectorAll('.team-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
